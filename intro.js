@@ -82,6 +82,12 @@
       .forEach((el, i) => float(el, i % 2 ? 6 : -6, i % 3 ? -14 : 14, 2600 + (i % 4) * 500));
   }
 
+  // Mobile: bấm ra ngoài menu thì đóng menu
+  document.addEventListener('pointerdown', e => {
+    const burger = document.querySelector('.m-burger[aria-expanded="true"]');
+    if (burger && !e.target.closest('.m-menu, .m-burger')) burger.click();
+  }, true);
+
   new MutationObserver(run).observe(document.documentElement, { childList: true, subtree: true });
   run();
 })();
