@@ -5,42 +5,153 @@
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script>
-  // Edit these links, no rebuild needed. Leave '' to show a "not available yet" state.
-  // Drive / Docs share links are embedded automatically (the files must be shared as "Anyone with the link").
-  window.TOM_CONFIG = {
-    cvUrl: 'https://drive.google.com/file/d/0B8pBZ6NMG3YoR29nNmRNaVZ0ZzA/view?usp=sharing&resourcekey=0-CtPA-Lgv2JXYX-iDNTdg8Q',
-    coverLetterUrl: 'https://docs.google.com/document/d/1f_HtuT5DPjCkKQgaCaA3QZLTu447q4Z7k4hdJppxU1g/edit?usp=sharing',
-    videoUrl: 'https://www.youtube.com/watch?v=DANJz7AQsk0&list=PL0jcgbi4k3kG9eEb5TQ1BrDZ_VRXGaQ-f&index=1',
-    videoEmbed: 'https://www.youtube.com/embed/DANJz7AQsk0?list=PL0jcgbi4k3kG9eEb5TQ1BrDZ_VRXGaQ-f&rel=0',   // src of the YouTube embed code
-    orderUrl: 'https://tomagency.typeform.com/to/tTiwBS',   // every "Order now" opens this
-    email: 'tomhunter166@gmail.com',
-    // Extra mobile testimonial slides (2 slots): [{ name: '', role: '', quote: '' }, { … }]
-    testimonials: [
-      { name: 'Giao Thoa Tech', role: 'Singapore mobile app project', link: 'https://www.facebook.com/photo/?fbid=1168962779889753&set=a.470883388385431' },
-      { name: '4English', role: '4English communications project app', link: 'https://www.youtube.com/watch?v=DPVtonvtk64' }
-    ],
-    facebook: 'https://www.facebook.com/TOMCreativeAgency',
-    youtube: 'https://www.youtube.com/TomHunterTV',
-    moreProjects: 'https://drive.google.com/drive/folders/1g2Z0wfGnvheYfuW-7Bppj5ke4AAm29Tt?usp=sharing',
-    // Google Drive API key: "More projects" shows the folder (and its sub-folders) as a file grid; click a file = it opens in a popup.
-    // Replace YOUR_KEY with your key. While it is still YOUR_KEY the site keeps the normal Drive embed.
-    driveApiKey: 'YOUR_KEY',
-    // Project cards, left → right, top → bottom
-    cards: [
-      'https://www.figma.com/deck/Yb1U6TSdEVV8wvXMlj9PIx/-LPBank--Transfer-Money?node-id=13-540&viewport=-90%2C-111%2C0.53&t=7kxX1O4ZxkphpdqP-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1',   // 1 LPBank
-      'https://www.figma.com/deck/6DcmYh24TCx8lHIZuYx5zd/FPT?node-id=310-284',   // 2 FPT
-      'https://docs.google.com/presentation/d/1VDivR_DqPJZscv8EZmQs1lG6FLHT8DlFdW6mL4GFsnE/edit?usp=sharing',   // 3 frenz
-      'https://docs.google.com/presentation/d/1HDcMLOSP3CgCzU40NQbsCg7quB_LsrW2/edit?slide=id.g292c4d7041e_0_109#slide=id.g292c4d7041e_0_109',   // 4 Clevai
-      'https://zw5502.axshare.com/prototype/login/zw5502?vtk=not_authorized#id=uf63d0&p=usability_evaluations&g=1',   // 5 KiotViet
-      'https://docs.google.com/presentation/d/1B-ncqFSJ3IrECnAQWKf1Ov5eXxFWs6e9l84qQBKOuNw/edit?usp=drive_link'   // 6 Tom Agency
-    ]
-  }
-</script>
+      // Edit these links, no rebuild needed. Leave '' to show a "not available yet" state.
+      // Drive / Docs share links are embedded automatically (the files must be shared as "Anyone with the link").
+      window.TOM_CONFIG = {
+        cvUrl: 'https://drive.google.com/file/d/0B8pBZ6NMG3YoR29nNmRNaVZ0ZzA/view?usp=sharing&resourcekey=0-CtPA-Lgv2JXYX-iDNTdg8Q',
+        coverLetterUrl: 'https://docs.google.com/document/d/1f_HtuT5DPjCkKQgaCaA3QZLTu447q4Z7k4hdJppxU1g/edit?usp=sharing',
+        videoUrl: 'https://www.youtube.com/watch?v=DANJz7AQsk0&list=PL0jcgbi4k3kG9eEb5TQ1BrDZ_VRXGaQ-f&index=1',
+        videoEmbed: 'https://www.youtube.com/embed/DANJz7AQsk0?list=PL0jcgbi4k3kG9eEb5TQ1BrDZ_VRXGaQ-f&rel=0',
+        orderUrl: 'https://tomagency.typeform.com/to/tTiwBS',
+        email: 'tomhunter166@gmail.com',
+        testimonials: [
+          { name: 'Giao Thoa Tech', role: 'Singapore mobile app project', link: 'https://www.facebook.com/photo/?fbid=1168962779889753&set=a.470883388385431' },
+          { name: '4English', role: '4English communications project app', link: 'https://www.youtube.com/watch?v=DPVtonvtk64' }
+        ],
+        facebook: 'https://www.facebook.com/TOMCreativeAgency',
+        youtube: 'https://www.youtube.com/TomHunterTV',
+        moreProjects: 'https://drive.google.com/drive/folders/1g2Z0wfGnvheYfuW-7Bppj5ke4AAm29Tt?usp=sharing',
+        cards: [
+          'https://www.figma.com/deck/Yb1U6TSdEVV8wvXMlj9PIx/-LPBank--Transfer-Money?node-id=13-540&viewport=-90%2C-111%2C0.53&t=7kxX1O4ZxkphpdqP-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1',
+          'https://www.figma.com/deck/6DcmYh24TCx8lHIZuYx5zd/FPT?node-id=310-284',
+          'https://docs.google.com/presentation/d/1VDivR_DqPJZscv8EZmQs1lG6FLHT8DlFdW6mL4GFsnE/edit?usp=sharing',
+          'https://docs.google.com/presentation/d/1HDcMLOSP3CgCzU40NQbsCg7quB_LsrW2/edit?slide=id.g292c4d7041e_0_109#slide=id.g292c4d7041e_0_109',
+          'https://zw5502.axshare.com/prototype/login/zw5502?vtk=not_authorized#id=uf63d0&p=usability_evaluations&g=1',
+          'https://docs.google.com/presentation/d/1B-ncqFSJ3IrECnAQWKf1Ov5eXxFWs6e9l84qQBKOuNw/edit?usp=drive_link'
+        ]
+      };
+    </script>
     <title>Tom Agency — Portfolio</title>
     <script type="module" crossorigin src="./assets/index-CaDdOzHY.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-BBQOF0t2.css">
   </head>
   <body>
     <div id="root"></div>
+
+    <div id="tom-file-popup" class="ov prev-ov tom-popup-hidden" role="dialog" aria-modal="true" aria-labelledby="tom-popup-title">
+      <div class="prev">
+        <header>
+          <h2 id="tom-popup-title">File Preview</h2>
+          <a id="tom-popup-open" class="prev-open" href="#" target="_blank" rel="noopener noreferrer">Mở ở tab mới ↗</a>
+          <button id="tom-popup-close" class="prev-x" type="button" aria-label="Đóng popup">✕</button>
+        </header>
+        <div class="prev-body">
+          <p id="tom-popup-load" class="prev-load">Đang tải bản xem trước...</p>
+          <iframe id="tom-popup-frame" title="Xem trước tài liệu" allowfullscreen loading="lazy"></iframe>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const cfg = window.TOM_CONFIG || {};
+        const watchedUrls = new Set(
+          [cfg.cvUrl, cfg.coverLetterUrl, ...(cfg.cards || [])].filter(Boolean)
+        );
+
+        const popup = document.getElementById('tom-file-popup');
+        const frame = document.getElementById('tom-popup-frame');
+        const titleEl = document.getElementById('tom-popup-title');
+        const openEl = document.getElementById('tom-popup-open');
+        const loadEl = document.getElementById('tom-popup-load');
+        const closeBtn = document.getElementById('tom-popup-close');
+
+        function toEmbedUrl(rawUrl) {
+          try {
+            const u = new URL(rawUrl);
+            if (u.hostname.includes('drive.google.com')) {
+              const m = u.pathname.match(/\/file\/d\/([^/]+)/);
+              if (m) return `https://drive.google.com/file/d/${m[1]}/preview`;
+            }
+            if (u.hostname.includes('docs.google.com')) {
+              if (u.pathname.includes('/document/')) {
+                return u.href.replace(/\/edit.*$/, '/preview');
+              }
+              if (u.pathname.includes('/presentation/')) {
+                return u.href.replace(/\/edit.*$/, '/embed');
+              }
+            }
+            if (u.hostname.includes('figma.com')) {
+              return `https://www.figma.com/embed?embed_host=share&url=${encodeURIComponent(u.href)}`;
+            }
+            return u.href;
+          } catch {
+            return rawUrl;
+          }
+        }
+
+        function inferTitle(url, anchor) {
+          const text = anchor?.getAttribute('aria-label') || anchor?.textContent?.trim();
+          if (text) return text;
+          if (url === cfg.cvUrl) return 'Curriculum Vitae (CV)';
+          if (url === cfg.coverLetterUrl) return 'Cover Letter';
+          try {
+            return new URL(url).hostname;
+          } catch {
+            return 'File Preview';
+          }
+        }
+
+        function shouldIntercept(url) {
+          if (!url) return false;
+          if (watchedUrls.has(url)) return true;
+          return /\.(pdf)(\?|#|$)/i.test(url) ||
+            /drive\.google\.com\/file|docs\.google\.com\/(document|presentation)|figma\.com\/(deck|file|proto)/i.test(url);
+        }
+
+        function openPopup(url, label) {
+          titleEl.textContent = label || 'File Preview';
+          openEl.href = url;
+          loadEl.textContent = 'Đang tải bản xem trước...';
+          loadEl.style.display = 'grid';
+          frame.src = toEmbedUrl(url);
+          popup.classList.remove('tom-popup-hidden');
+          document.documentElement.style.overflow = 'hidden';
+        }
+
+        function closePopup() {
+          popup.classList.add('tom-popup-hidden');
+          frame.src = 'about:blank';
+          document.documentElement.style.overflow = '';
+        }
+
+        frame.addEventListener('load', () => {
+          if (frame.src && frame.src !== 'about:blank') {
+            loadEl.style.display = 'none';
+          }
+        });
+
+        document.addEventListener('click', (e) => {
+          const anchor = e.target.closest('a[href]');
+          if (!anchor) return;
+          const href = anchor.getAttribute('href');
+          if (!shouldIntercept(href)) return;
+          e.preventDefault();
+          e.stopPropagation();
+          openPopup(href, inferTitle(href, anchor));
+        }, true);
+
+        closeBtn.addEventListener('click', closePopup);
+        popup.addEventListener('click', (e) => {
+          if (e.target === popup) closePopup();
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && !popup.classList.contains('tom-popup-hidden')) {
+            closePopup();
+          }
+        });
+      })();
+    </script>
   </body>
 </html>
+```[cite: 1]
