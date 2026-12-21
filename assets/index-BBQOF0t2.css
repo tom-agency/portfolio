@@ -1454,29 +1454,3 @@ a.card:focus-visible {
     margin: 0 auto;
     display: block
 }
-
-```css
-.tom-popup-hidden {
-    display: none !important;
-}
-
-#tom-file-popup.prev-ov {
-    z-index: 2000;
-}
-
-@media (width <= 820px) {
-    .prev {
-        width: 100%;
-        height: 92vh;
-        border-radius: 16px;
-    }
-
-    .prev header {
-        padding: 10px 12px 10px 16px;
-    }
-
-    .prev h2 {
-        font-size: 16px;
-    }
-}
-```[cite: 2]
