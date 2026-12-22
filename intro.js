@@ -95,7 +95,7 @@
       display:grid;place-items:center;border:3px solid #fff;border-radius:50%;background:#2176ff;cursor:pointer;
       box-shadow:0 6px 18px rgba(0,30,90,.28);transition:transform .2s,box-shadow .2s}
     .to-top:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(0,30,90,.35)}
-    .to-top:focus-visible{outline:3px solid #ff794d;outline-offset:3px}
+    .to-top:focus-visible{outline:1px solid #ff794d;outline-offset:3px}
     .to-top svg{width:22px;height:22px}
     @media (max-width:700px){.to-top{width:46px;height:46px;right:20px;bottom:20px}}`;
   document.head.appendChild(st);
