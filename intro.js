@@ -92,7 +92,7 @@
   const st = document.createElement('style');
   st.textContent = `
     .to-top{position:absolute;right:max(24px,3.5%);bottom:max(24px,5%);z-index:5;width:52px;height:52px;padding:0;
-      display:grid;place-items:center;border:1px solid #fff;border-radius:50%;background:#2176ff;cursor:pointer;
+      display:grid;place-items:center;border:1px solid rgba(255,255,255,.3);border-radius:50%;background:#2176ff;cursor:pointer;
       box-shadow:0 6px 18px rgba(0,30,90,.28);transition:transform .2s,box-shadow .2s}
     .to-top:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(0,30,90,.35)}
     .to-top:focus-visible{outline:3px solid #ff794d;outline-offset:3px}
