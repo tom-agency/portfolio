@@ -88,6 +88,45 @@
     if (burger && !e.target.closest('.m-menu, .m-burger')) burger.click();
   }, true);
 
-  new MutationObserver(run).observe(document.documentElement, { childList: true, subtree: true });
-  run();
+  // Nút tròn "về đầu trang" ở góc phải cuối footer
+  const st = document.createElement('style');
+  st.textContent = `
+    .to-top{position:absolute;right:max(24px,3.5%);bottom:max(24px,5%);z-index:5;width:52px;height:52px;padding:0;
+      display:grid;place-items:center;border:3px solid #fff;border-radius:50%;background:#2176ff;cursor:pointer;
+      box-shadow:0 6px 18px rgba(0,30,90,.28);transition:transform .2s,box-shadow .2s}
+    .to-top:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(0,30,90,.35)}
+    .to-top:focus-visible{outline:3px solid #ff794d;outline-offset:3px}
+    .to-top svg{width:22px;height:22px}
+    @media (max-width:700px){.to-top{width:46px;height:46px;right:20px;bottom:20px}}`;
+  document.head.appendChild(st);
+  function addTop() {
+    const foot = document.querySelector('footer#contact, footer.m-foot');
+    if (!foot || foot.querySelector('.to-top')) return;
+    if (getComputedStyle(foot).position === 'static') foot.style.position = 'relative';
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'to-top'; b.setAttribute('aria-label', 'Back to top');
+    b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5M5 11.5l7-7 7 7"/></svg>';
+    b.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+    foot.appendChild(b);
+    place(b);
+  }
+  // Footer desktop có chiều cao 0 (các phần tử xếp tuyệt đối) nên tính vị trí theo đáy trang
+  function place(b) {
+    const op = b.offsetParent;
+    if (!op || b.parentElement.offsetHeight > 10) return;      // mobile: dùng CSS bottom
+    // Khung desktop bị thu nhỏ theo màn hình: bù lại để nút luôn to 52px
+    const k = op.offsetWidth ? op.getBoundingClientRect().width / op.offsetWidth : 1;
+    const top = op.getBoundingClientRect().top + scrollY;
+    b.style.transformOrigin = 'bottom right';
+    b.style.scale = String(1 / k);
+    b.style.right = '3.5%';
+    b.style.bottom = 'auto';
+    b.style.top = ((document.documentElement.scrollHeight - top - 28) / k - b.offsetHeight) + 'px';
+  }
+  const replace = () => document.querySelectorAll('.to-top').forEach(place);
+  addEventListener('resize', replace);
+  addEventListener('load', replace);
+
+  new MutationObserver(() => { run(); addTop(); }).observe(document.documentElement, { childList: true, subtree: true });
+  run(); addTop(); setTimeout(replace, 600); setTimeout(replace, 2000);
 })();
