@@ -442,10 +442,15 @@ button.m-video-art {
 }
 
 .m-avatar {
-  width: 150px;
-  height: 150px;
-  margin: 22px auto 16px;
-  display: block;
+    width: 150px;
+    height: 150px;
+    margin: 22px auto 16px;
+    display: block;
+    box-sizing: border-box;
+    border: 5px solid #dfedf5;
+    border-radius: 50%;
+    background: #fff;
+    object-fit: cover
 }
 
 .m-testi h3 {
