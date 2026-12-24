@@ -51,7 +51,7 @@
     // Lấy tên miền Google Drive chuẩn từ biến cấu hình gốc
     const driveOrigin = new URL(window.TOM_CONFIG.moreProjects).origin;
     
-    // Danh sách 3 file PDF hiện có của bạn
+    // Danh sách các file PDF của bạn
     const MORE_FILES = [
       { 
         name: "Digital Strategy.pdf", 
@@ -67,6 +67,9 @@
       }
     ];
 
+    let activeGrid = null;
+    let activeIframe = null;
+
     function replaceDriveFolder(iframe) {
       if (iframe.dataset.customized) return;
       iframe.dataset.customized = "true";
@@ -74,20 +77,12 @@
       const parent = iframe.parentElement;
       parent.style.position = "relative";
 
-      // Đặt lưới file bắt đầu từ top: 68px để chừa nguyên vẹn chỗ cho nút "Open in new tab" và nút "X" ở góc phải
+      // Tạo lưới file bắt đầu từ top: 68px để chừa chỗ cho nút "Open in new tab" và nút "X"
       const grid = document.createElement('div');
       grid.style.cssText = "position:absolute; top:68px; left:0; right:0; bottom:0; background:#ffffff; padding:12px 44px 32px 44px; overflow-y:auto; display:flex; flex-wrap:wrap; gap:32px; align-items:flex-end; align-content:flex-start; font-family:system-ui, -apple-system, sans-serif; z-index:5;";
 
-      // Nút quay lại danh sách đặt ở góc trên bên trái (ngang hàng với nút Open in new tab)
-      const backBtn = document.createElement('button');
-      backBtn.innerHTML = "← Back to files";
-      backBtn.style.cssText = "display:none; position:absolute; top:16px; left:24px; z-index:20; background:#ffffff; border:1px solid #cbd5e1; padding:8px 16px; border-radius:999px; font-size:13px; font-weight:600; cursor:pointer; color:#1e293b; box-shadow:0 2px 8px rgba(0,0,0,0.08); font-family:system-ui, sans-serif;";
-
-      backBtn.onclick = () => {
-        backBtn.style.display = "none";
-        iframe.src = "about:blank";
-        grid.style.display = "flex";
-      };
+      activeGrid = grid;
+      activeIframe = iframe;
 
       MORE_FILES.forEach(file => {
         const card = document.createElement('div');
@@ -106,9 +101,9 @@
           </div>
         `;
 
+        // Bấm vào file -> Ẩn lưới file để hiện trình đọc PDF
         card.onclick = () => {
           grid.style.display = "none";
-          backBtn.style.display = "block";
           iframe.src = `${driveOrigin}/file/d/${file.id}/preview`;
         };
 
@@ -116,8 +111,25 @@
       });
 
       parent.appendChild(grid);
-      parent.appendChild(backBtn);
     }
+
+    // Chặn nút X gốc khi đang xem file PDF để quay lại danh sách thay vì tắt hẳn popup
+    document.addEventListener('click', function(e) {
+      if (activeGrid && activeGrid.style.display === 'none' && document.body.contains(activeGrid)) {
+        const btn = e.target.closest('button');
+        // Nhận diện nút X đóng popup gốc (thường chứa ký tự ×, X hoặc svg icon đóng ở góc phải)
+        if (btn && !activeGrid.contains(btn)) {
+          const text = (btn.innerText || '').trim().toLowerCase();
+          const aria = (btn.getAttribute('aria-label') || '').toLowerCase();
+          if (text === '×' || text === 'x' || text === '✕' || aria.includes('close') || btn.querySelector('svg')) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            activeIframe.src = "about:blank";
+            activeGrid.style.display = "flex";
+          }
+        }
+      }
+    }, true);
 
     const observer = new MutationObserver(() => {
       document.querySelectorAll('iframe').forEach(iframe => {
