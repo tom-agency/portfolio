@@ -8,29 +8,29 @@
   // Edit these links, no rebuild needed. Leave '' to show a "not available yet" state.
   // Drive / Docs share links are embedded automatically (the files must be shared as "Anyone with the link").
   window.TOM_CONFIG = {
-    cvUrl: 'https://drive.google.com/file/d/0B8pBZ6NMG3YoR29nNmRNaVZ0ZzA/view?usp=sharing&resourcekey=0-CtPA-Lgv2JXYX-iDNTdg8Q',
-    coverLetterUrl: 'https://docs.google.com/document/d/1f_HtuT5DPjCkKQgaCaA3QZLTu447q4Z7k4hdJppxU1g/edit?usp=sharing',
-    videoUrl: 'https://www.youtube.com/watch?v=DANJz7AQsk0&list=PL0jcgbi4k3kG9eEb5TQ1BrDZ_VRXGaQ-f&index=1',
-    videoEmbed: 'https://www.youtube.com/embed/DANJz7AQsk0?list=PL0jcgbi4k3kG9eEb5TQ1BrDZ_VRXGaQ-f&rel=0',   // src of the YouTube embed code
-    orderUrl: 'https://tomagency.typeform.com/to/tTiwBS',   // every "Order now" opens this
+    cvUrl: 'https://google.com',
+    coverLetterUrl: 'https://google.com',
+    videoUrl: 'https://youtube.com',
+    videoEmbed: 'https://youtube.com',   // src of the YouTube embed code
+    orderUrl: 'https://typeform.com',   // every "Order now" opens this
     email: 'tomhunter166@gmail.com',
-    testimonialLink: 'https://www.figma.com/deck/6DcmYh24TCx8lHIZuYx5zd/FPT?node-id=310-284',   // "Read more" của testimonial đầu tiên (Khoi Nguyen Van)
+    testimonialLink: 'https://figma.com',   // "Read more" của testimonial đầu tiên (Khoi Nguyen Van)
     // Extra mobile testimonial slides (2 slots): [{ name: '', role: '', quote: '' }, { … }]
     testimonials: [
-      { name: 'Giao Thoa Tech', role: 'Singapore mobile app project', link: 'https://www.facebook.com/photo/?fbid=1168962779889753&set=a.470883388385431' },
-      { name: '4English', role: '4English communications project app', link: 'https://www.youtube.com/watch?v=DPVtonvtk64' }
+      { name: 'Giao Thoa Tech', role: 'Singapore mobile app project', link: 'https://facebook.com' },
+      { name: '4English', role: '4English communications project app', link: 'https://youtube.com' }
     ],
-    facebook: 'https://www.facebook.com/TOMCreativeAgency',
-    youtube: 'https://www.youtube.com/TomHunterTV',
-    moreProjects: 'https://drive.google.com/drive/folders/1g2Z0wfGnvheYfuW-7Bppj5ke4AAm29Tt?usp=sharing',
+    facebook: 'https://facebook.com',
+    youtube: 'https://youtube.com',
+    moreProjects: 'https://google.com',
     // Project cards, left → right, top → bottom
     cards: [
-      'https://www.figma.com/deck/Yb1U6TSdEVV8wvXMlj9PIx/-LPBank--Transfer-Money?node-id=13-540&viewport=-90%2C-111%2C0.53&t=7kxX1O4ZxkphpdqP-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1',   // 1 LPBank
-      'https://www.figma.com/deck/6DcmYh24TCx8lHIZuYx5zd/FPT?node-id=310-284',   // 2 FPT
-      'https://docs.google.com/presentation/d/1VDivR_DqPJZscv8EZmQs1lG6FLHT8DlFdW6mL4GFsnE/edit?usp=drive_link',   // 3 frenz
-      'https://docs.google.com/presentation/d/1HDcMLOSP3CgCzU40NQbsCg7quB_LsrW2/edit?slide=id.g292c4d7041e_0_109#slide=id.g292c4d7041e_0_109',   // 4 Clevai
-      'https://zw5502.axshare.com/prototype/login/zw5502?vtk=not_authorized#id=uf63d0&p=usability_evaluations&g=1',   // 5 KiotViet
-      'https://docs.google.com/presentation/d/1B-ncqFSJ3IrECnAQWKf1Ov5eXxFWs6e9l84qQBKOuNw/edit?usp=drive_link'   // 6 Tom Agency
+      'https://figma.com',   // 1 LPBank
+      'https://figma.com',   // 2 FPT
+      'https://google.com',   // 3 frenz
+      'https://google.com',   // 4 Clevai
+      'https://axshare.com',   // 5 KiotViet
+      'https://google.com'   // 6 Tom Agency
     ]
   }
 </script>
@@ -45,147 +45,117 @@
   <body>
     <div id="root"></div>
     <script src="./intro.js"></script>
-    <!-- POPUP XEM TRỰC TIẾP FILE DỰ ÁN -->
-<div id="tom-file-modal" style="display:none; position:fixed; inset:0; z-index:999999; background:rgba(10,10,12,0.88); backdrop-filter:blur(8px); align-items:center; justify-content:center; padding:16px;">
-  <div style="position:relative; width:100%; max-width:1150px; height:88vh; background:#141416; border-radius:16px; overflow:hidden; box-shadow:0 25px 60px rgba(0,0,0,0.65); border:1px solid rgba(255,255,255,0.12); display:flex; flex-direction:column;">
-    
-    <!-- Thanh tiêu đề Popup -->
-    <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 20px; background:#1c1c1f; border-bottom:1px solid rgba(255,255,255,0.08); color:#fff; font-family:'Lato', sans-serif;">
-      <span id="tom-file-title" style="font-size:15px; font-weight:700;">Xem tài liệu dự án</span>
-      <div style="display:flex; gap:10px; align-items:center;">
-        <a id="tom-file-ext" href="#" target="_blank" rel="noopener noreferrer" style="color:#e4e4e7; font-size:13px; text-decoration:none; padding:6px 12px; border-radius:8px; background:rgba(255,255,255,0.1);">
-          Mở tab mới ↗
-        </a>
-        <button id="tom-file-close" style="background:#ef4444; color:#fff; border:none; border-radius:8px; width:32px; height:32px; font-size:20px; cursor:pointer; display:flex; align-items:center; justify-content:center;">
-          &times;
-        </button>
+
+    <!-- POPUP XEM TRỰC TIẾP DỰ ÁN -->
+    <div id="tom-file-modal" style="display:none; position:fixed; inset:0; z-index:999999; background:rgba(10,10,12,0.88); backdrop-filter:blur(8px); align-items:center; justify-content:center; padding:16px;">
+      <div style="position:relative; width:100%; max-width:1180px; height:88vh; background:#141416; border-radius:16px; overflow:hidden; box-shadow:0 25px 60px rgba(0,0,0,0.65); border:1px solid rgba(255,255,255,0.12); display:flex; flex-direction:column;">
+        
+        <!-- Thanh tiêu đề Popup -->
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 20px; background:#1c1c1f; border-bottom:1px solid rgba(255,255,255,0.08); color:#fff; font-family:'Lato', sans-serif;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span style="width:9px; height:9px; border-radius:50%; background:#22c55e; display:inline-block;"></span>
+            <span id="tom-file-title" style="font-size:15px; font-weight:700;">Xem tài liệu dự án</span>
+          </div>
+          <div style="display:flex; gap:10px; align-items:center;">
+            <a id="tom-file-ext" href="#" target="_blank" rel="noopener noreferrer" style="color:#e4e4e7; font-size:13px; text-decoration:none; padding:6px 12px; border-radius:8px; background:rgba(255,255,255,0.1);">
+              Mở tab mới ↗
+            </a>
+            <button id="tom-file-close" title="Đóng (ESC)" style="background:#ef4444; color:#fff; border:none; border-radius:8px; width:32px; height:32px; font-size:20px; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center;">
+              &times;
+            </button>
+          </div>
+        </div>
+
+        <!-- Nội dung nhúng file -->
+        <div style="flex:1; width:100%; height:100%; position:relative; background:#09090b;">
+          <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:#a1a1aa; font-family:'Lato', sans-serif; font-size:14px;">
+            Đang tải tài liệu...
+          </div>
+          <iframe id="tom-file-iframe" src="" allowfullscreen style="position:relative; z-index:2; width:100%; height:100%; border:none;"></iframe>
+        </div>
       </div>
     </div>
 
-    <!-- Nội dung nhúng file -->
-    <div style="flex:1; width:100%; height:100%; position:relative; background:#09090b;">
-      <iframe id="tom-file-iframe" src="" allowfullscreen style="width:100%; height:100%; border:none;"></iframe>
-    </div>
-  </div>
-</div>
+    <script>
+      (function () {
+        // Danh sách các file hiển thị trong khung More Projects (tự động lấy ảnh bìa từ Google Drive)
+        const EXTRA_PROJECTS = [
+          {
+            title: 'Clev.pptx',
+            thumb: 'https://google.com',
+            url: 'https://google.com'
+          },
+          {
+            title: 'Project File 1',
+            thumb: 'https://google.com',
+            url: 'https://drive.google.com/file/d/1vADFaRRNDTHOBAvHSB-Ase09-sWSp9RQ/view?usp=sharing'
+          },
+          {
+            title: 'Project File 2',
+            thumb: 'https://google.com',
+            url: 'https://drive.google.com/file/d/1F59LKY5lxPEhF17NoFZAoYVzseWekiSc/view?usp=drive_link'
+          },
+          {
+            title: 'Project File 3',
+            thumb: 'https://google.com',
+            url: 'https://drive.google.com/file/d/1_LOYVgih0LdtV_6gJGMKRrRnXRGyn1Qf/view?usp=drive_link'
+          },
+          {
+            title: 'Frenz',
+            thumb: 'https://google.com',
+            url: 'https://google.com'
+          },
+          {
+            title: 'Tom Agency',
+            thumb: 'https://google.com',
+            url: 'https://google.com'
+          }
+        ];
 
-<script>
-  (function () {
-    // 1. DANH SÁCH CÁC FILE TRONG THƯ MỤC DỰ ÁN (Bạn điền link share Google Drive / Figma của từng file vào đây)
-    const EXTRA_PROJECTS = [
-      {
-        title: 'Clev.pptx',
-        thumb: './assets/card4-VIlhMraL.webp', // Có thể thay bằng ảnh thumbnail riêng của file
-        url: 'https://google.com'
-      },
-      {
-        title: 'Clev_Impact of DS.pdf',
-        thumb: './assets/card4-VIlhMraL.webp',
-        url: 'https://google.com'
-      },
-      {
-        title: 'Digital Strategy.pdf',
-        thumb: './assets/card1-DKITV4kI.webp',
-        url: 'https://google.com'
-      },
-      {
-        title: 'Frenz',
-        thumb: './assets/card3-By3iDqaW.webp',
-        url: 'https://google.com'
-      },
-      {
-        title: 'Tom Agency',
-        thumb: './assets/card6-BQDBTcHJ.webp',
-        url: 'https://google.com'
-      },
-      {
-        title: 'Zéro_Brand Guideline',
-        thumb: './assets/card5-BswdqoQX.webp',
-        url: 'https://google.com'
-      },
-      {
-        title: 'Zéro_Logo Guideline',
-        thumb: './assets/card5-BswdqoQX.webp',
-        url: 'https://google.com'
-      }
-    ];
+        const modal = document.getElementById('tom-file-modal');
+        const iframe = document.getElementById('tom-file-iframe');
+        const titleEl = document.getElementById('tom-file-title');
+        const extLink = document.getElementById('tom-file-ext');
+        const closeBtn = document.getElementById('tom-file-close');
 
-    const modal = document.getElementById('tom-file-modal');
-    const iframe = document.getElementById('tom-file-iframe');
-    const titleEl = document.getElementById('tom-file-title');
-    const extLink = document.getElementById('tom-file-ext');
-    const closeBtn = document.getElementById('tom-file-close');
+        // Chuyển đổi link Google Drive / Slides / Figma sang định dạng /preview hoặc /embed để xem trực tiếp
+        function toPreviewUrl(url) {
+          if (!url) return '';
+          if (url.includes('https://figma.com')) {
+            return 'https://figma.com' + encodeURIComponent(url);
+          }
+          if (url.includes('https://google.com')) {
+            const m = url.match(/\/presentation\/d\/([a-zA-Z0-9-_]+)/);
+            if (m) return `https://google.com{m[1]}/embed?start=false&loop=false`;
+          }
+          if (url.includes('drive.google.com/file/d/') || url.includes('https://google.com')) {
+            return url.replace(/\/(edit|view).*$/, '/preview');
+          }
+          return url;
+        }
 
-    // Chuyển link Google Drive / Slides / Figma sang link nhúng xem trực tiếp
-    function toPreviewUrl(url) {
-      if (!url) return '';
-      if (url.includes('https://figma.com')) {
-        return 'https://figma.com' + encodeURIComponent(url);
-      }
-      if (url.includes('https://google.com')) {
-        const m = url.match(/\/presentation\/d\/([a-zA-Z0-9-_]+)/);
-        if (m) return `https://google.com{m[1]}/embed?start=false&loop=false`;
-      }
-      if (url.includes('https://google.com') || url.includes('https://google.com')) {
-        return url.replace(/\/(edit|view).*$/, '/preview');
-      }
-      return url;
-    }
+        function openFilePopup(item) {
+          titleEl.textContent = item.title;
+          extLink.href = item.url;
+          iframe.src = toPreviewUrl(item.url);
+          modal.style.display = 'flex';
+          document.body.style.overflow = 'hidden';
+        }
 
-    function openFilePopup(item) {
-      titleEl.textContent = item.title;
-      extLink.href = item.url;
-      iframe.src = toPreviewUrl(item.url);
-      modal.style.display = 'flex';
-      document.body.style.overflow = 'hidden';
-    }
+        function closeFilePopup() {
+          modal.style.display = 'none';
+          iframe.src = '';
+          document.body.style.overflow = '';
+        }
 
-    function closeFilePopup() {
-      modal.style.display = 'none';
-      iframe.src = '';
-      document.body.style.overflow = '';
-    }
+        closeBtn.addEventListener('click', closeFilePopup);
+        modal.addEventListener('click', (e) => { if (e.target === modal) closeFilePopup(); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.style.display === 'flex') closeFilePopup(); });
 
-    closeBtn.addEventListener('click', closeFilePopup);
-    modal.addEventListener('click', (e) => { if (e.target === modal) closeFilePopup(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeFilePopup(); });
+        // Tự động nhận diện khung thư mục Google Drive khi bấm icon mũi tên và thay bằng lưới tương tác
+        const observer = new MutationObserver(() => {
+          const driveIframe = document.querySelector('iframe[src*="embeddedfolderview"]');
+          if (driveIframe && !driveIframe.dataset.replaced) {
+            driveIframe.dataset.replaced = 'true';
 
-    // Theo dõi khi khung thư mục Google Drive (embeddedfolderview) xuất hiện trên trang để thay bằng Grid tương tác
-    const observer = new MutationObserver(() => {
-      const driveIframe = document.querySelector('iframe[src*="embeddedfolderview"]');
-      if (driveIframe && !driveIframe.dataset.replaced) {
-        driveIframe.dataset.replaced = 'true';
-
-        // Tạo khung lưới thay thế nằm đè khít lên vùng của iframe Google Drive
-        const gridWrapper = document.createElement('div');
-        gridWrapper.style.cssText = 'width:100%; height:100%; overflow-y:auto; padding:16px; box-sizing:border-box; display:grid; grid-template-columns:repeat(auto-fill, minmax(170px, 1fr)); gap:20px; align-content:start; font-family:"Lato", sans-serif;';
-
-        EXTRA_PROJECTS.forEach((proj) => {
-          const card = document.createElement('div');
-          card.style.cssText = 'cursor:pointer; display:flex; flex-direction:column; align-items:center; text-align:center; transition:transform 0.2s;';
-          card.onmouseenter = () => card.style.transform = 'translateY(-4px)';
-          card.onmouseleave = () => card.style.transform = 'translateY(0)';
-
-          card.innerHTML = `
-            <div style="width:100%; aspect-ratio:16/10; border-radius:8px; overflow:hidden; border:1px solid #e5e7eb; background:#f3f4f6; box-shadow:0 2px 6px rgba(0,0,0,0.06);">
-              <img src="${proj.thumb}" alt="${proj.title}" style="width:100%; height:100%; object-fit:cover;" />
-            </div>
-            <span style="margin-top:8px; font-size:13px; color:#374151; font-weight:500; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
-              ${proj.title}
-            </span>
-          `;
-
-          card.addEventListener('click', () => openFilePopup(proj));
-          gridWrapper.appendChild(card);
-        });
-
-        driveIframe.style.display = 'none';
-        driveIframe.parentNode.insertBefore(gridWrapper, driveIframe);
-      }
-    });
-
-    observer.observe(document.body, { childList: true, subtree: true });
-  })();
-</script>
-  </body>
-</html>
+            const gridWrapper = document.createElement('div');
