@@ -46,5 +46,94 @@
   <body>
     <div id="root"></div>
     <script src="./intro.js"></script>
+    <script>
+  const DRIVE_FILES = [
+    {
+      name: "Digital Strategy.pdf",
+      fileId: "1vADFaRRNDTHOBAvHSB-Ase09-sWSp9RQ"
+    },
+    {
+      name: "Zéro_Brand Guideline.pdf",
+      fileId: "1F59LKY5lxPEhF17NoFZAoYVzseWekiSc"
+    },
+    {
+      name: "Zéro_Logo Guideline.pdf",
+      fileId: "1_LOYVgih0LdtV_6gJGMKRrRnXRGyn1Qf"
+    }
+  ];
+
+  function renderDriveGrid(iframe) {
+    const existingGrid = iframe.parentNode.querySelector('.custom-drive-grid');
+    if (existingGrid) existingGrid.remove();
+
+    const container = document.createElement('div');
+    container.className = 'custom-drive-grid';
+    container.style.cssText = "width:100%; height:100%; background:#f8fafc; padding:64px 32px 32px 32px; box-sizing:border-box; overflow-y:auto; display:grid; grid-template-columns:repeat(auto-fill, minmax(180px, 1fr)); gap:20px; align-content:start; font-family:system-ui, -apple-system, sans-serif;";
+
+    DRIVE_FILES.forEach(file => {
+      const item = document.createElement('div');
+      item.style.cssText = "border:1px solid #e2e8f0; border-radius:12px; padding:20px 16px; text-align:center; cursor:pointer; transition:all 0.2s ease; background:#ffffff; box-shadow:0 1px 3px rgba(0,0,0,0.05); display:flex; flex-direction:column; align-items:center; justify-content:center;";
+      
+      item.onmouseover = () => {
+        item.style.borderColor = "#3b82f6";
+        item.style.transform = "translateY(-2px)";
+        item.style.boxShadow = "0 4px 12px rgba(59,130,246,0.12)";
+      };
+      item.onmouseout = () => {
+        item.style.borderColor = "#e2e8f0";
+        item.style.transform = "translateY(0)";
+        item.style.boxShadow = "0 1px 3px rgba(0,0,0,0.05)";
+      };
+
+      item.innerHTML = `
+        <div style="width:48px; height:48px; background:#fee2e2; color:#ef4444; border-radius:10px; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:13px; margin-bottom:12px;">
+          PDF
+        </div>
+        <div style="font-size:14px; font-weight:600; color:#1e293b; line-height:1.4; word-break:break-word;">
+          ${file.name}
+        </div>
+      `;
+
+      item.onclick = () => {
+        container.style.display = 'none';
+        
+        const backBtn = document.createElement('button');
+        backBtn.className = 'custom-drive-back';
+        backBtn.innerHTML = '← Back to files';
+        backBtn.style.cssText = "position:absolute; top:16px; left:16px; z-index:50; background:#ffffff; color:#1e293b; border:1px solid #cbd5e1; padding:8px 16px; border-radius:999px; font-size:13px; font-weight:600; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,0.12); font-family:system-ui, sans-serif;";
+        
+        backBtn.onclick = () => {
+          backBtn.remove();
+          iframe.style.display = 'none';
+          iframe.src = '';
+          container.style.display = 'grid';
+        };
+
+        iframe.parentNode.appendChild(backBtn);
+        iframe.style.display = 'block';
+        // Ghép chuỗi URL chuẩn để không bị cắt cụt
+        const driveBase = "https://" + "https://google.com";
+        iframe.src = driveBase + file.fileId + "/preview";
+      };
+
+      container.appendChild(item);
+    });
+
+    iframe.style.display = 'none';
+    iframe.parentNode.insertBefore(container, iframe);
+  }
+
+  const observer = new MutationObserver(() => {
+    const iframes = document.querySelectorAll('iframe');
+    iframes.forEach(iframe => {
+      if (iframe.src && iframe.src.includes('1g2Z0wfGnvheYfuW-7Bppj5ke4AAm29Tt') && !iframe.dataset.replaced) {
+        iframe.dataset.replaced = "true";
+        renderDriveGrid(iframe);
+      }
+    });
+  });
+
+  observer.observe(document.body, { childList: true, subtree: true });
+</script>
   </body>
 </html>
