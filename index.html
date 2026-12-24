@@ -49,77 +49,67 @@
     <script>
   (function() {
     const driveOrigin = new URL(window.TOM_CONFIG.moreProjects).origin;
-    
-    // Danh sách 4 file giống hình 2 (Bạn nhớ điền ID file Clev_Impact of DS.pdf vào mục đầu)
-    const MORE_FILES = [
-      { name: "Clev_Impact of DS.pdf", id: "DIEN_ID_FILE_CLEV_VAO_DAY" },
-      { name: "Digital Strategy.pdf", id: "1vADFaRRNDTHOBAvHSB-Ase09-sWSp9RQ" },
-      { name: "Zéro_Brand Guideline.pdf", id: "1F59LKY5lxPEhF17NoFZAoYVzseWekiSc" },
-      { name: "Zéro_Logo Guideline.pdf", id: "1_LOYVgih0LdtV_6gJGMKRrRnXRGyn1Qf" }
+
+    // Ánh xạ từ khóa tên file trên giao diện của bạn với ID file Google Drive
+    // (Bạn nhớ điền ID của file Clev_Impact of DS vào dòng đầu tiên nhé)
+    const FILE_MAP = [
+      { keyword: "clev_impact", id: "DIEN_ID_FILE_CLEV_VAO_DAY" },
+      { keyword: "digital strategy", id: "1vADFaRRNDTHOBAvHSB-Ase09-sWSp9RQ" },
+      { keyword: "brand guidel", id: "1F59LKY5lxPEhF17NoFZAoYVzseWekiSc" },
+      { keyword: "logo guidel", id: "1_LOYVgih0LdtV_6gJGMKRrRnXRGyn1Qf" }
     ];
 
-    function injectIntoOriginalModal(iframe) {
-      if (iframe.dataset.customized) return;
-      iframe.dataset.customized = "true";
-
-      const parent = iframe.parentElement;
-      parent.style.position = "relative";
-
-      // Tạo lưới 4 file y hệt hình 2 đặt đè lên đúng vị trí của iframe trong popup gốc
-      const grid = document.createElement('div');
-      grid.style.cssText = "position:absolute; inset:0; background:#ffffff; padding:32px 40px; overflow-y:auto; display:flex; flex-wrap:wrap; gap:28px; align-items:flex-end; align-content:flex-start; font-family:system-ui, -apple-system, sans-serif; z-index:10;";
-
-      // Nút quay lại danh sách (ẩn mặc định, chỉ hiện khi đang xem 1 file)
-      const backBtn = document.createElement('button');
-      backBtn.innerHTML = "← Quay lại danh sách";
-      backBtn.style.cssText = "display:none; position:absolute; top:16px; left:24px; z-index:20; background:#ffffff; border:1px solid #cbd5e1; padding:8px 16px; border-radius:999px; font-size:13px; font-weight:600; cursor:pointer; color:#1e293b; box-shadow:0 2px 8px rgba(0,0,0,0.12); font-family:system-ui, sans-serif;";
-
-      backBtn.onclick = () => {
-        backBtn.style.display = "none";
-        iframe.src = "about:blank";
-        grid.style.display = "flex";
-      };
-
-      MORE_FILES.forEach(file => {
-        const card = document.createElement('div');
-        card.style.cssText = "width:155px; cursor:pointer; display:flex; flex-direction:column; align-items:center; transition:transform 0.2s;";
-        card.onmouseover = () => card.style.transform = "translateY(-3px)";
-        card.onmouseout = () => card.style.transform = "translateY(0)";
-
-        const thumbUrl = `${driveOrigin}/thumbnail?id=${file.id}&sz=w400`;
-        card.innerHTML = `
-          <div style="width:100%; border-radius:4px; overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,0.12); border:1px solid #e2e8f0; background:#f8fafc; margin-bottom:8px;">
-            <img src="${thumbUrl}" alt="${file.name}" style="width:100%; height:auto; display:block;" />
+    // Tạo sẵn lớp xem trực tiếp PDF (ẩn mặc định)
+    const viewerOverlay = document.createElement('div');
+    viewerOverlay.style.cssText = "display:none; position:fixed; inset:0; z-index:999999; background:rgba(0,0,0,0.8); justify-content:center; align-items:center; padding:24px; box-sizing:border-box;";
+    viewerOverlay.innerHTML = `
+      <div style="background:#fff; width:100%; max-width:1100px; height:90vh; border-radius:16px; overflow:hidden; display:flex; flex-direction:column; position:relative; box-shadow:0 20px 50px rgba(0,0,0,0.4);">
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 20px; background:#f8fafc; border-bottom:1px solid #e2e8f0; font-family:system-ui, sans-serif;">
+          <span id="pdfPreviewTitle" style="font-weight:700; font-size:15px; color:#0f172a;">Xem tài liệu</span>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <a id="pdfOpenNewTab" href="#" target="_blank" style="background:#1877f2; color:#fff; text-decoration:none; padding:6px 14px; border-radius:999px; font-size:13px; font-weight:600;">Open in new tab ↗</a>
+            <button id="pdfCloseViewer" style="background:#fff; border:1px solid #cbd5e1; width:32px; height:32px; border-radius:50%; font-size:18px; cursor:pointer; display:flex; align-items:center; justify-content:center; color:#334155;">&times;</button>
           </div>
-          <div style="width:100%; font-size:12px; color:#334155; text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="${file.name}">
-            ${file.name}
-          </div>
-        `;
+        </div>
+        <iframe id="pdfPreviewFrame" src="" style="flex:1; width:100%; height:100%; border:none;"></iframe>
+      </div>
+    `;
+    document.body.appendChild(viewerOverlay);
 
-        // Bấm vào file -> Tải trực tiếp file PDF vào chính khung popup gốc của bạn
-        card.onclick = () => {
-          grid.style.display = "none";
-          backBtn.style.display = "block";
-          iframe.src = `${driveOrigin}/file/d/${file.id}/preview`;
-        };
+    const frame = document.getElementById('pdfPreviewFrame');
+    const titleEl = document.getElementById('pdfPreviewTitle');
+    const newTabEl = document.getElementById('pdfOpenNewTab');
+    const closeBtn = document.getElementById('pdfCloseViewer');
 
-        grid.appendChild(card);
-      });
-
-      parent.appendChild(grid);
-      parent.appendChild(backBtn);
+    function closeViewer() {
+      viewerOverlay.style.display = 'none';
+      frame.src = '';
     }
+    closeBtn.onclick = closeViewer;
+    viewerOverlay.onclick = (e) => { if (e.target === viewerOverlay) closeViewer(); };
 
-    // Tự động theo dõi khi khung popup gốc ở hình 2 mở thư mục More Projects
-    const observer = new MutationObserver(() => {
-      document.querySelectorAll('iframe').forEach(iframe => {
-        if (iframe.src && iframe.src.includes('1g2Z0wfGnvheYfuW-7Bppj5ke4AAm29Tt')) {
-          injectIntoOriginalModal(iframe);
+    // Bắt sự kiện click vào bất kỳ thẻ file nào có sẵn trên giao diện hình 2 của bạn
+    document.addEventListener('click', function(e) {
+      let el = e.target;
+      while (el && el !== document.body) {
+        const text = (el.innerText || '').toLowerCase();
+        const href = (el.getAttribute && el.getAttribute('href')) || '';
+
+        // Kiểm tra xem phần tử đang bấm có phải 1 trong 4 file ở hình 2 không
+        const matched = FILE_MAP.find(f => text.includes(f.keyword) || href.includes(f.id));
+        if (matched && el.offsetHeight < 350) { // Tránh bắt nhầm cả khung popup lớn bên ngoài
+          e.preventDefault();
+          e.stopImmediatePropagation();
+
+          titleEl.innerText = (el.innerText || 'Document').split('\n')[0];
+          frame.src = `${driveOrigin}/file/d/${matched.id}/preview`;
+          newTabEl.href = `${driveOrigin}/file/d/${matched.id}/view`;
+          viewerOverlay.style.display = 'flex';
+          return;
         }
-      });
-    });
-
-    observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] });
+        el = el.parentElement;
+      }
+    }, true);
   })();
 </script>
   </body>
