@@ -74,14 +74,14 @@
       const parent = iframe.parentElement;
       parent.style.position = "relative";
 
-      // Tạo lưới 3 file có ảnh bìa giống hệt hình 2 đặt vừa khít vào khung popup gốc
+      // Đặt lưới file bắt đầu từ top: 68px để chừa nguyên vẹn chỗ cho nút "Open in new tab" và nút "X" ở góc phải
       const grid = document.createElement('div');
-      grid.style.cssText = "position:absolute; inset:0; background:#ffffff; padding:32px 44px; overflow-y:auto; display:flex; flex-wrap:wrap; gap:32px; align-items:flex-end; align-content:flex-start; font-family:system-ui, -apple-system, sans-serif; z-index:10;";
+      grid.style.cssText = "position:absolute; top:68px; left:0; right:0; bottom:0; background:#ffffff; padding:12px 44px 32px 44px; overflow-y:auto; display:flex; flex-wrap:wrap; gap:32px; align-items:flex-end; align-content:flex-start; font-family:system-ui, -apple-system, sans-serif; z-index:5;";
 
-      // Nút quay lại danh sách (ẩn mặc định, chỉ hiện khi đang xem 1 file PDF)
+      // Nút quay lại danh sách đặt ở góc trên bên trái (ngang hàng với nút Open in new tab)
       const backBtn = document.createElement('button');
-      backBtn.innerHTML = "← Quay lại danh sách";
-      backBtn.style.cssText = "display:none; position:absolute; top:16px; left:24px; z-index:20; background:#ffffff; border:1px solid #cbd5e1; padding:8px 16px; border-radius:999px; font-size:13px; font-weight:600; cursor:pointer; color:#1e293b; box-shadow:0 2px 8px rgba(0,0,0,0.12); font-family:system-ui, sans-serif;";
+      backBtn.innerHTML = "← Back to files";
+      backBtn.style.cssText = "display:none; position:absolute; top:16px; left:24px; z-index:20; background:#ffffff; border:1px solid #cbd5e1; padding:8px 16px; border-radius:999px; font-size:13px; font-weight:600; cursor:pointer; color:#1e293b; box-shadow:0 2px 8px rgba(0,0,0,0.08); font-family:system-ui, sans-serif;";
 
       backBtn.onclick = () => {
         backBtn.style.display = "none";
@@ -95,7 +95,6 @@
         card.onmouseover = () => card.style.transform = "translateY(-4px)";
         card.onmouseout = () => card.style.transform = "translateY(0)";
 
-        // Tự động lấy ảnh bìa trang đầu tiên của file PDF từ Google Drive
         const thumbUrl = `${driveOrigin}/thumbnail?id=${file.id}&sz=w400`;
         
         card.innerHTML = `
@@ -107,7 +106,6 @@
           </div>
         `;
 
-        // Bấm vào ảnh bìa -> Mở trình đọc PDF trực tiếp ngay trong khung popup gốc của bạn
         card.onclick = () => {
           grid.style.display = "none";
           backBtn.style.display = "block";
@@ -121,7 +119,6 @@
       parent.appendChild(backBtn);
     }
 
-    // Tự động theo dõi khi khung popup gốc ở hình 2 mở thư mục More Projects
     const observer = new MutationObserver(() => {
       document.querySelectorAll('iframe').forEach(iframe => {
         if (iframe.src && iframe.src.includes('1g2Z0wfGnvheYfuW-7Bppj5ke4AAm29Tt')) {
