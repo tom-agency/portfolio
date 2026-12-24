@@ -70,6 +70,16 @@
     let activeGrid = null;
     let activeIframe = null;
 
+    function hideOpenInNewTab(container) {
+      if (!container) return;
+      container.querySelectorAll('a, button').forEach(el => {
+        const text = (el.innerText || '').toLowerCase();
+        if (text.includes('open in new tab')) {
+          el.style.display = 'none';
+        }
+      });
+    }
+
     function replaceDriveFolder(iframe) {
       if (iframe.dataset.customized) return;
       iframe.dataset.customized = "true";
@@ -77,7 +87,13 @@
       const parent = iframe.parentElement;
       parent.style.position = "relative";
 
-      // Tạo lưới file bắt đầu từ top: 68px để chừa chỗ cho nút "Open in new tab" và nút "X"
+      // Ẩn nút "Open in new tab" trong khung popup này
+      hideOpenInNewTab(parent);
+      if (parent.parentElement) {
+        hideOpenInNewTab(parent.parentElement);
+      }
+
+      // Tạo lưới file bắt đầu từ top: 68px để chừa chỗ cho nút "X" ở góc phải
       const grid = document.createElement('div');
       grid.style.cssText = "position:absolute; top:68px; left:0; right:0; bottom:0; background:#ffffff; padding:12px 44px 32px 44px; overflow-y:auto; display:flex; flex-wrap:wrap; gap:32px; align-items:flex-end; align-content:flex-start; font-family:system-ui, -apple-system, sans-serif; z-index:5;";
 
@@ -117,7 +133,6 @@
     document.addEventListener('click', function(e) {
       if (activeGrid && activeGrid.style.display === 'none' && document.body.contains(activeGrid)) {
         const btn = e.target.closest('button');
-        // Nhận diện nút X đóng popup gốc (thường chứa ký tự ×, X hoặc svg icon đóng ở góc phải)
         if (btn && !activeGrid.contains(btn)) {
           const text = (btn.innerText || '').trim().toLowerCase();
           const aria = (btn.getAttribute('aria-label') || '').toLowerCase();
