@@ -46,32 +46,52 @@
   <body>
     <div id="root"></div>
     <script src="./intro.js"></script>
-    <div id="tomMoreModal" style="display:none; position:fixed; z-index:999999; inset:0; background:rgba(0,0,0,0.85); justify-content:center; align-items:center; padding:20px; box-sizing:border-box;">
-  <div style="background:#fff; width:100%; max-width:1100px; height:88vh; border-radius:16px; display:flex; flex-direction:column; overflow:hidden; position:relative; box-shadow:0 20px 50px rgba(0,0,0,0.5);">
-    <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 20px; background:#f8fafc; border-bottom:1px solid #e2e8f0; font-family:system-ui, sans-serif;">
+    <!-- Khung Popup More Projects có ảnh bìa giống hình 2 -->
+<div id="tomMoreModal" style="display:none; position:fixed; z-index:999999; inset:0; background:rgba(0,0,0,0.85); justify-content:center; align-items:center; padding:20px; box-sizing:border-box;">
+  <div style="background:#fff; width:100%; max-width:1100px; height:88vh; border-radius:20px; display:flex; flex-direction:column; overflow:hidden; position:relative; box-shadow:0 20px 50px rgba(0,0,0,0.5);">
+    
+    <!-- Thanh tiêu đề & nút bấm góc phải giống hình 2 -->
+    <div style="display:flex; justify-content:space-between; align-items:center; padding:16px 24px; background:#ffffff; font-family:system-ui, -apple-system, sans-serif;">
       <div style="display:flex; align-items:center; gap:12px;">
-        <button id="tomMoreBackBtn" style="display:none; background:#fff; border:1px solid #cbd5e1; padding:6px 14px; border-radius:999px; font-size:13px; font-weight:600; cursor:pointer; color:#1e293b;">← Quay lại danh sách</button>
-        <span id="tomMoreTitle" style="font-weight:700; font-size:15px; color:#0f172a;">More Projects</span>
+        <button id="tomMoreBackBtn" style="display:none; background:#f1f5f9; border:1px solid #cbd5e1; padding:8px 16px; border-radius:999px; font-size:13px; font-weight:600; cursor:pointer; color:#1e293b;">← Quay lại danh sách</button>
+        <span id="tomMoreTitle" style="font-weight:700; font-size:16px; color:#0f172a;">More Projects</span>
       </div>
-      <div style="display:flex; align-items:center; gap:10px;">
-        <a id="tomMoreNewTab" href="#" target="_blank" style="display:none; background:#2563eb; color:#fff; text-decoration:none; padding:6px 14px; border-radius:999px; font-size:13px; font-weight:600;">Open in new tab ↗</a>
-        <button id="tomMoreCloseBtn" style="background:#fff; border:1px solid #cbd5e1; width:34px; height:34px; border-radius:50%; font-size:20px; cursor:pointer; display:flex; align-items:center; justify-content:center; color:#334155; line-height:1;">&times;</button>
+      <div style="display:flex; align-items:center; gap:12px;">
+        <a id="tomMoreNewTab" href="#" target="_blank" style="background:#1877f2; color:#fff; text-decoration:none; padding:8px 18px; border-radius:999px; font-size:13px; font-weight:600; display:inline-flex; align-items:center; gap:6px; box-shadow:0 2px 6px rgba(24,119,242,0.3);">Open in new tab ↗</a>
+        <button id="tomMoreCloseBtn" style="background:#ffffff; border:1px solid #e2e8f0; width:36px; height:36px; border-radius:50%; font-size:20px; cursor:pointer; display:flex; align-items:center; justify-content:center; color:#334155; line-height:1; box-shadow:0 2px 6px rgba(0,0,0,0.06);">&times;</button>
       </div>
     </div>
-    <div id="tomMoreGrid" style="flex:1; padding:32px; background:#f1f5f9; overflow-y:auto; display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:20px; align-content:start; font-family:system-ui, sans-serif;"></div>
+
+    <!-- Lưới hiển thị ảnh bìa các file giống hệt hình 2 -->
+    <div id="tomMoreGrid" style="flex:1; padding:24px 36px; background:#ffffff; overflow-y:auto; display:flex; flex-wrap:wrap; gap:28px; align-items:flex-end; align-content:flex-start; font-family:system-ui, -apple-system, sans-serif;"></div>
+
+    <!-- Khung xem trực tiếp PDF -->
     <iframe id="tomMoreFrame" src="" style="display:none; flex:1; width:100%; height:100%; border:none;"></iframe>
   </div>
 </div>
 
 <script>
   (function() {
-    // Lấy chính xác tên miền Google Drive từ cấu hình gốc của bạn để không bao giờ bị sai URL
     const driveOrigin = new URL(window.TOM_CONFIG.moreProjects).origin;
     
+    // Danh sách 4 file trong hình 2 (Bạn nhớ điền đúng ID của file Clev_Impact of DS.pdf nhé)
     const MORE_FILES = [
-      { name: "Digital Strategy.pdf", id: "1vADFaRRNDTHOBAvHSB-Ase09-sWSp9RQ" },
-      { name: "Zéro_Brand Guideline.pdf", id: "1F59LKY5lxPEhF17NoFZAoYVzseWekiSc" },
-      { name: "Zéro_Logo Guideline.pdf", id: "1_LOYVgih0LdtV_6gJGMKRrRnXRGyn1Qf" }
+      { 
+        name: "Clev_Impact of DS.pdf", 
+        id: "DIEN_ID_FILE_CLEV_VAO_DAY" 
+      },
+      { 
+        name: "Digital Strategy.pdf", 
+        id: "1vADFaRRNDTHOBAvHSB-Ase09-sWSp9RQ" 
+      },
+      { 
+        name: "Zéro_Brand Guideline.pdf", 
+        id: "1F59LKY5lxPEhF17NoFZAoYVzseWekiSc" 
+      },
+      { 
+        name: "Zéro_Logo Guideline.pdf", 
+        id: "1_LOYVgih0LdtV_6gJGMKRrRnXRGyn1Qf" 
+      }
     ];
 
     const modal = document.getElementById('tomMoreModal');
@@ -86,13 +106,20 @@
       grid.innerHTML = '';
       MORE_FILES.forEach(file => {
         const card = document.createElement('div');
-        card.style.cssText = "background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:24px 16px; text-align:center; cursor:pointer; transition:all 0.2s; box-shadow:0 2px 6px rgba(0,0,0,0.04); display:flex; flex-direction:column; align-items:center;";
-        card.onmouseover = () => { card.style.borderColor = "#2563eb"; card.style.transform = "translateY(-3px)"; };
-        card.onmouseout = () => { card.style.borderColor = "#e2e8f0"; card.style.transform = "translateY(0)"; };
+        card.style.cssText = "width:165px; cursor:pointer; display:flex; flex-direction:column; align-items:center; transition:transform 0.2s ease;";
+        card.onmouseover = () => { card.style.transform = "translateY(-4px)"; };
+        card.onmouseout = () => { card.style.transform = "translateY(0)"; };
+        
+        // Tự động lấy ảnh bìa trang đầu tiên của file PDF từ Google Drive
+        const thumbUrl = `${driveOrigin}/thumbnail?id=${file.id}&sz=w400`;
         
         card.innerHTML = `
-          <div style="width:52px; height:52px; background:#fee2e2; color:#dc2626; border-radius:12px; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:14px; margin-bottom:14px;">PDF</div>
-          <div style="font-size:14px; font-weight:600; color:#1e293b; word-break:break-word;">${file.name}</div>
+          <div style="width:100%; border-radius:6px; overflow:hidden; box-shadow:0 4px 12px rgba(0,0,0,0.12); border:1px solid #e2e8f0; background:#f8fafc; margin-bottom:10px; display:flex; align-items:center; justify-content:center;">
+            <img src="${thumbUrl}" alt="${file.name}" style="width:100%; height:auto; display:block; object-fit:contain;" />
+          </div>
+          <div style="width:100%; font-size:13px; color:#475569; text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="${file.name}">
+            ${file.name}
+          </div>
         `;
 
         card.onclick = () => {
@@ -102,22 +129,21 @@
           
           titleEl.innerText = file.name;
           backBtn.style.display = 'inline-block';
-          newTabBtn.style.display = 'inline-block';
           newTabBtn.href = `${driveOrigin}/file/d/${file.id}/view`;
         };
 
         grid.appendChild(card);
       });
 
-      grid.style.display = 'grid';
+      grid.style.display = 'flex';
       frame.style.display = 'none';
       frame.src = '';
       titleEl.innerText = 'More Projects';
       backBtn.style.display = 'none';
-      newTabBtn.style.display = 'none';
+      // Khi ở danh sách ngoài, nút Open in new tab sẽ mở thư mục Drive gốc
+      newTabBtn.href = window.TOM_CONFIG.moreProjects;
     }
 
-    // Bắt click trên toàn bộ trang (kể cả thẻ div, span, a, button)
     document.addEventListener('click', function(e) {
       let el = e.target;
       while (el && el !== document.body) {
