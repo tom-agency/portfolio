@@ -375,6 +375,8 @@
 .m-cards img {
   width: 100%;
   height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
   display: block;
 }
 
@@ -442,15 +444,15 @@ button.m-video-art {
 }
 
 .m-avatar {
-    width: 150px;
-    height: 150px;
-    margin: 22px auto 16px;
-    display: block;
-    box-sizing: border-box;
-    border: 5px solid #dfedf5;
-    border-radius: 50%;
-    background: #fff;
-    object-fit: cover
+  width: 150px;
+  height: 150px;
+  margin: 22px auto 16px;
+  display: block;
+  box-sizing: border-box;
+  border: 5px solid #dfedf5;
+  border-radius: 50%;
+  background: #fff;
+  object-fit: cover;
 }
 
 .m-testi h3 {
@@ -578,6 +580,7 @@ button.m-video-art {
   width: 100%;
   max-width: none;
   height: auto;
+  aspect-ratio: 1440 / 140;
   display: block;
 }
 
@@ -631,14 +634,3 @@ button.m-video-art {
   }
 
   .m-foot-body {
-    grid-template-columns: 1fr 1fr;
-    column-gap: 32px;
-    display: grid;
-  }
-
-  .m-foot-body > .m-flogo,
-  .m-foot-body > .copy,
-  .m-foot-body > .social {
-    grid-column: 1 / -1;
-  }
-}
