@@ -10,8 +10,8 @@
   window.TOM_CONFIG = {
     cvUrl: 'https://drive.google.com/file/d/0B8pBZ6NMG3YoR29nNmRNaVZ0ZzA/view?usp=sharing&resourcekey=0-CtPA-Lgv2JXYX-iDNTdg8Q',
     coverLetterUrl: 'https://docs.google.com/document/d/1f_HtuT5DPjCkKQgaCaA3QZLTu447q4Z7k4hdJppxU1g/edit?usp=sharing',
-    videoUrl: 'https://www.youtube.com/watch?v=8h4xoxrH-EU&list=PL0jcgbi4k3kG9eEb5TQ1BrDZ_VRXGaQ-f&index=19',
-    videoEmbed: 'https://www.youtube.com/embed/8h4xoxrH-EU?list=PL0jcgbi4k3kG9eEb5TQ1BrDZ_VRXGaQ-f&rel=0',   // src of the YouTube embed code
+    videoUrl: 'https://www.youtube.com/watch?v=hnpzcSDbssg&list=PL0jcgbi4k3kG9eEb5TQ1BrDZ_VRXGaQ-f&index=1',
+    videoEmbed: 'https://www.youtube.com/embed/hnpzcSDbssg?list=PL0jcgbi4k3kG9eEb5TQ1BrDZ_VRXGaQ-f&rel=0',   // src of the YouTube embed code
     videoFocus: 50,   // vị trí người trong video: 31 = lệch trái, 50 = giữa, 69 = lệch phải
     orderUrl: 'https://tom-agency.github.io/order-now/',   // every "Order now" opens this
     email: 'tomhunter166@gmail.com',
@@ -230,6 +230,14 @@
     html body .doc.dark { background: #fff; }
     html body .doc.dark iframe { width: calc(100% - 36px); margin: 0 auto; }
   }
+    </style>
+    <style>
+  /* Video: phủ kín khung hình giọt nước (tỉ lệ 16:9, phần thừa được cắt theo hình giọt) */
+  .vblob { background: #000; }
+  .vblob .vplayer { aspect-ratio: 16 / 9; }
+  .vblob .vplayer iframe,
+  .vblob .vplayer .video-fallback { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; box-sizing: border-box; }
+  .vblob .vp-x { position: absolute; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: #fff; color: #333; cursor: pointer; box-shadow: 0 2px 12px rgba(0,0,0,.22); }
     </style>
 </body>
 </html>
