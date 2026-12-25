@@ -231,5 +231,12 @@
     html body .doc.dark iframe { width: calc(100% - 36px); margin: 0 auto; }
   }
     </style>
+    <script>
+  new MutationObserver(() => {
+    document.querySelectorAll('iframe[src*="https://youtube.com"]').forEach(f => {
+      if (!f.src.includes('mute=1')) f.src += '&mute=1';
+    });
+  }).observe(document.body, { childList: true, subtree: true });
+</script>
 </body>
 </html>
