@@ -1,11 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-<script async src="https://www.googletagmanager.com/gtm.js?id=G-BDZ5F0Z1Z4"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BDZ5F0Z1Z4"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+  gtag('config', 'G-BDZ5F0Z1Z4');
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href*="order-now"]');
+    if (a) gtag('event', 'order_click', { link_url: a.href, from_page: location.pathname });
+  }, true);
 </script>
   // Edit these links, no rebuild needed. Leave '' to show a "not available yet" state.
   // Drive / Docs share links are embedded automatically (the files must be shared as "Anyone with the link").
