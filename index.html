@@ -348,16 +348,16 @@
     function sync() {
       document.querySelectorAll('.figma-note').forEach(function (n) {
         var f = n.nextElementSibling;
-        if (!mq.matches || !f || f.tagName !== 'IFRAME' || f.src.indexOf('figma.com') < 0) n.remove();
+        if (!mq.matches || !f || f.tagName !== 'IFRAME' || !/figma\.com|axshare\.com/.test(f.src)) n.remove();
       });
       if (!mq.matches) return;
-      document.querySelectorAll('iframe[src*="figma.com"]').forEach(function (f) {
+      document.querySelectorAll('iframe[src*="figma.com"], iframe[src*="axshare.com"]').forEach(function (f) {
         if (f.closest('[role="dialog"][aria-label="Testimonial"]')) return;
         var p = f.previousElementSibling;
         if (p && p.className === 'figma-note') return;
         var n = document.createElement('p');
         n.className = 'figma-note';
-        n.textContent = TEXT;
+        n.textContent = f.src.indexOf('axshare.com') > -1 ? 'Please view this project on a desktop computer.' : TEXT;
         n.style.cssText = 'margin:0 0 8px;padding:12px 68px;border-radius:8px;background:#fff4e5;color:#5c3b00;font:14px/1.4 Lato,sans-serif;text-align:center;';
         f.parentNode.insertBefore(n, f);
       });
@@ -365,6 +365,47 @@
     new MutationObserver(sync).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] });
     mq.addEventListener && mq.addEventListener('change', sync);
   })();
+</script>
+<script>
+  // Desktop: giữ 3 nút Order now của mục dịch vụ thẳng hàng (kể cả khi trang được dịch)
+  (function () {
+    var timer;
+    function align() {
+      var btns = [].slice.call(document.querySelectorAll('a.pill.outline[href*="order-now"]'), 0, 3);
+      if (btns.length < 3) return;
+      // Vị trí gốc của mỗi nút = vị trí hiện tại trừ phần đã dịch xuống
+      var tops = btns.map(function (b) { return b.getBoundingClientRect().top - (parseFloat(b.style.top) || 0); });
+      var max = Math.max.apply(null, tops);
+      btns.forEach(function (b, i) {
+        b.style.transition = 'background-color .2s, color .2s';
+        b.style.position = 'relative';
+        b.style.top = window.innerWidth < 768 ? '' : (max - tops[i]) + 'px';
+      });
+    }
+    setInterval(align, 500);
+    function later() { clearTimeout(timer); timer = setTimeout(align, 100); }
+    new MutationObserver(later).observe(document.body, { childList: true, subtree: true, characterData: true });
+    window.addEventListener('resize', later);
+    window.addEventListener('load', later);
+    if (document.fonts) document.fonts.ready.then(later);
+    later();
+  })();
+</script>
+<script>
+  // Gắn loại dịch vụ vào 3 nút Order now (desktop và mobile) để đo theo dịch vụ
+  setInterval(function () {
+    var names = ['product', 'motion', 'branding'];
+    ['a.pill.outline[href*="order-now"]', '.m-svc a[href*="order-now"]'].forEach(function (sel) {
+      var btns = document.querySelectorAll(sel);
+      if (btns.length < 3) return;
+      names.forEach(function (name, i) {
+        var url = new URL(btns[i].href);
+        if (url.searchParams.get('service') === name) return;
+        url.searchParams.set('service', name);
+        btns[i].href = url.href;
+      });
+    });
+  }, 500);
 </script>
 </body>
 </html>
