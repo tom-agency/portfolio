@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <script>
   // Edit these links, no rebuild needed. Leave '' to show a "not available yet" state.
   // Drive / Docs share links are embedded automatically (the files must be shared as "Anyone with the link").
@@ -336,6 +338,32 @@
       a.href = u.href;
     }
     ['pointerdown', 'click'].forEach(function (t) { document.addEventListener(t, tag, true); });
+  })();
+</script>
+<script>
+  // Mobile: note on Figma project previews that may not load
+  (function () {
+    var mq = window.matchMedia('(max-width: 767px)');
+    var TEXT = 'Can’t view this project? Please open it on a desktop computer, or update your browser to the latest version.';
+    function sync() {
+      document.querySelectorAll('.figma-note').forEach(function (n) {
+        var f = n.nextElementSibling;
+        if (!mq.matches || !f || f.tagName !== 'IFRAME' || f.src.indexOf('figma.com') < 0) n.remove();
+      });
+      if (!mq.matches) return;
+      document.querySelectorAll('iframe[src*="figma.com"]').forEach(function (f) {
+        if (f.closest('[role="dialog"][aria-label="Testimonial"]')) return;
+        var p = f.previousElementSibling;
+        if (p && p.className === 'figma-note') return;
+        var n = document.createElement('p');
+        n.className = 'figma-note';
+        n.textContent = TEXT;
+        n.style.cssText = 'margin:0 0 8px;padding:12px 68px;border-radius:8px;background:#fff4e5;color:#5c3b00;font:14px/1.4 Lato,sans-serif;text-align:center;';
+        f.parentNode.insertBefore(n, f);
+      });
+    }
+    new MutationObserver(sync).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] });
+    mq.addEventListener && mq.addEventListener('change', sync);
   })();
 </script>
 </body>
