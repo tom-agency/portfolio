@@ -22,7 +22,7 @@ window.TOM_CONFIG = {
     'https://www.figma.com/deck/Yb1U6TSdEVV8wvXMlj9PIx/-LPBank--Transfer-Money?node-id=13-540&viewport=-90%2C-111%2C0.53&t=7kxX1O4ZxkphpdqP-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1',   // 1 LPBank
     'https://www.figma.com/deck/6DcmYh24TCx8lHIZuYx5zd/FPT?node-id=310-284',   // 2 FPT
     'https://docs.google.com/presentation/d/1VDivR_DqPJZscv8EZmQs1lG6FLHT8DlFdW6mL4GFsnE/edit?usp=drive_link',   // 3 frenz
-    'https://docs.google.com/presentation/d/1HDcMLOSP3CgCzU40NQbsCg7quB_LsrW2/edit?slide=id.g292c4d7041e_0_109#slide=id.g292c4d7041e_0_109',   // 4 Clevai
+    'https://docs.google.com/presentation/d/1HDcMLOSP3CgCzU40NQbsCg7quB_LsrW2/edit?slide=id.h495e741bd20d7000_1_0#slide=id.h495e741bd20d7000_1_0',   // 4 Clevai
     'https://zw5502.axshare.com/prototype/login/zw5502?vtk=not_authorized#id=uf63d0&p=usability_evaluations&g=1',   // 5 KiotViet
     'https://docs.google.com/presentation/d/1B-ncqFSJ3IrECnAQWKf1Ov5eXxFWs6e9l84qQBKOuNw/edit?usp=drive_link'   // 6 Tom Agency
   ]
