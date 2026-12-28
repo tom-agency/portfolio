@@ -4,3 +4,7 @@
   html body .doc.dark iframe { width: calc(100% - 36px); margin: 0 auto; }
 }
 
+/* Mobile: bo góc ảnh dự án (ảnh Tom Agency là ảnh vuông) */
+.m-cards img {
+  border-radius: 7%;
+}
