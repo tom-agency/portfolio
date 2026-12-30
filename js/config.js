@@ -8,7 +8,7 @@ window.TOM_CONFIG = {
   videoFocus: 50,   // vị trí người trong video: 31 = lệch trái, 50 = giữa, 69 = lệch phải
   orderUrl: 'https://tom-agency.github.io/order-now/',   // every "Order now" opens this
   email: 'tomhunter166@gmail.com',
-  testimonialLink: 'https://www.figma.com/deck/6DcmYh24TCx8lHIZuYx5zd/FPT?node-id=310-284',   // "Read more" của testimonial đầu tiên (Khoi Nguyen Van)
+  testimonialLink: 'https://tom-agency.github.io/about-us/img/a4.webp',   // "Read more" của testimonial đầu tiên (Khoi Nguyen Van)
   // Extra mobile testimonial slides (2 slots): [{ name: '', role: '', quote: '' }, { … }]
   testimonials: [
     { name: 'Giao Thoa Tech', role: 'Singapore mobile app project', quote: 'It was truly wonderful collaborating with you. Thank you sincerely for your dedication, partnership, and outstanding support in bringing our projects to success.', link: 'https://www.facebook.com/photo/?fbid=1168962779889753&set=a.470883388385431' },
