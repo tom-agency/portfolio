@@ -11,8 +11,8 @@ window.TOM_CONFIG = {
   testimonialLink: 'https://tom-agency.github.io/about-us/img/a4.webp',   // "Read more" của testimonial đầu tiên (Khoi Nguyen Van)
   // Extra mobile testimonial slides (2 slots): [{ name: '', role: '', quote: '' }, { … }]
   testimonials: [
-    { name: 'Giao Thoa Tech', role: 'Singapore mobile app project', quote: 'It was truly wonderful collaborating with you. Thank you sincerely for your dedication, partnership, and outstanding support in bringing our projects to success.', link: 'https://www.facebook.com/photo/?fbid=1168962779889753&set=a.470883388385431' },
-    { name: '4English', role: '4English communications project app', quote: 'Showcase and UI/UX direction for 4English captured the app\'s value right away—combining 1M+ videos, custom news sources, and Quizlet synchronization without overwhelming the user journey.', link: 'https://www.youtube.com/watch?v=DPVtonvtk64' }
+    { name: 'Giao Thoa Tech', role: 'Singapore mobile app project', quote: 'It was truly wonderful collaborating with Tom Agency. We sincerely thank Mr. Hung for his dedication, partnership, and outstanding support in making our projects a success.', link: 'https://www.facebook.com/photo/?fbid=1168962779889753&set=a.470883388385431' },
+    { name: '4English', role: '4English communications project app', quote: 'Mr. Hung’s journey design was outstanding. He made 1M+ videos, custom news sources and Quizlet sync feel simple, clear and effortless to use..', link: 'https://www.youtube.com/watch?v=DPVtonvtk64' }
   ],
   facebook: 'https://www.facebook.com/TOMCreativeAgency',
   youtube: 'https://www.youtube.com/TomHunterTV',
