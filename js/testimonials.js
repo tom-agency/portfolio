@@ -30,12 +30,21 @@
     close.setAttribute('aria-label', 'Close');
     close.style.cssText = 'position:absolute;top:11px;right:14px;width:42px;height:42px;border:0;border-radius:50%;background:#fff;color:#333;font-size:18px;cursor:pointer;box-shadow:0 2px 12px rgba(0,0,0,.22);';
 
-    var frame = document.createElement('iframe');
-    frame.src = embedUrl(href);
-    frame.title = 'Testimonial';
-    frame.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture';
-    frame.allowFullscreen = true;
-    frame.style.cssText = 'width:100%;height:100%;border:0;';
+    var frame;
+    if (/\.(webp|jpe?g|png|gif)(\?.*)?$/i.test(href)) {
+      // Ảnh: co giãn vừa khung popup, không bị cắt
+      frame = document.createElement('img');
+      frame.src = href;
+      frame.alt = 'Testimonial';
+      frame.style.cssText = 'display:block;width:100%;height:100%;object-fit:contain;';
+    } else {
+      frame = document.createElement('iframe');
+      frame.src = embedUrl(href);
+      frame.title = 'Testimonial';
+      frame.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture';
+      frame.allowFullscreen = true;
+      frame.style.cssText = 'width:100%;height:100%;border:0;';
+    }
 
     var oldOverflow = document.body.style.overflow;
     function done() {
@@ -63,4 +72,3 @@
     openPopup(a.href);
   }, true);
 })();
-
