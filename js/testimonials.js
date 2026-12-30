@@ -36,7 +36,11 @@
       frame = document.createElement('img');
       frame.src = href;
       frame.alt = 'Testimonial';
-      frame.style.cssText = 'display:block;width:100%;height:100%;object-fit:contain;';
+      frame.style.cssText = 'display:block;width:auto;height:auto;max-width:calc(100vw - 32px);max-height:calc(100vh - 140px);border-radius:8px;';
+      // Khung ôm sát ảnh, không còn viền trắng; nút ✕ nằm phía trên ảnh
+      box.style.cssText = 'position:relative;';
+      close.style.top = '-52px';
+      close.style.right = '0';
     } else {
       frame = document.createElement('iframe');
       frame.src = embedUrl(href);
