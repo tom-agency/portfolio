@@ -8,3 +8,23 @@
 .m-cards img {
   border-radius: 7%;
 }
+
+/* Desktop footer: 2 cột chữ thẳng hàng, cách dòng đều nhau */
+@media (min-width: 768px) {
+  .grp > :is(button, p, a):is(.link, .t)[style*="color: white"] {
+    display: block;
+    height: 24px;
+    margin: 20px 0 0 !important;
+    padding: 0;
+    border: 0;
+    line-height: 24px !important;
+    text-align: left;
+  }
+  .grp > :is(button, p, a):is(.link, .t)[style*="color: white"]:first-child {
+    margin-top: 0 !important;
+  }
+  .grp > :is(button, p, a):is(.link, .t)[style*="color: white"] > span {
+    line-height: 24px;
+    vertical-align: top;
+  }
+}
