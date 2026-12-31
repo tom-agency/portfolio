@@ -1,7 +1,7 @@
 (()=>{const D=`HELLO,|XIN CHÀO,
 I’m Hung Le Duc, Journey~|Tôi là Lê Đức Hưng, Journey Designer
 I’m Hung Le Duc|Tôi là Lê Đức Hưng
-10+ years designing end~|10+ năm thiết kế hành trình khách hàng end-to-end — rút gọn Napas LPBank từ 5 xuống 3 bước, giảm 30% effort discovery & 50% thời gian delivery tại FPT, tăng trưởng 22,9% khách hàng FnB KiotViet với 80% CSAT tại Citigo.
+10+ years designing end~|10+ năm thiết kế hành trình khách hàng end-to-end - rút gọn Napas LPBank từ 5 xuống 3 bước, giảm 30% effort discovery & 50% thời gian delivery tại FPT, tăng trưởng 22,9% khách hàng FnB KiotViet với 80% CSAT tại Citigo.
 Get started|Bắt đầu
 SERVICES|DỊCH VỤ
 Product|Sản phẩm
