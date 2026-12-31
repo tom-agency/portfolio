@@ -1,7 +1,7 @@
 (()=>{const D=`HELLO,|XIN CHÀO,
 I’m Hung Le Duc, Journey~|Tôi là Lê Đức Hưng, Journey Designer
 I’m Hung Le Duc|Tôi là Lê Đức Hưng
-10+ years designing end~|0+ năm thiết kế hành trình khách hàng end-to-end — rút gọn Napas LPBank từ 5 xuống 3 bước, giảm 30% effort discovery & 50% thời gian delivery tại FPT, tăng trưởng 22,9% khách hàng FnB KiotViet với 80% CSAT tại Citigo.
+10+ years designing end~|10+ năm thiết kế hành trình khách hàng end-to-end — rút gọn Napas LPBank từ 5 xuống 3 bước, giảm 30% effort discovery & 50% thời gian delivery tại FPT, tăng trưởng 22,9% khách hàng FnB KiotViet với 80% CSAT tại Citigo.
 Get started|Bắt đầu
 SERVICES|DỊCH VỤ
 Product|Sản phẩm
@@ -12,11 +12,11 @@ Branding|Thương hiệu
 Do you want a professional~|Bạn muốn xây dựng thương hiệu chuyên nghiệp? Bạn đã đến đúng nơi
 WORK|DỰ ÁN
 Services|Dịch vụ
-Work|Dự án tiêu biểu
+Work|Dự án
 Our video|Video
 Contact|Liên hệ
 Please click on the image~|Nhấp vào ảnh bên dưới để xem chi tiết dự án
-Portfolios|Dự án
+Portfolios|Dự án tiêu biểu
 Cover Letter|Cover Letter
 OUR VIDEO|VIDEO
 We believe that quality~|Chúng tôi tin rằng thiết kế chất lượng, sự chăm chỉ và giao tiếp là chìa khóa giải quyết nhu cầu kinh doanh của bạn. Hãy tìm hiểu qua video.
@@ -25,7 +25,7 @@ It was truly wonderful~|Thật tuyệt vời khi được hợp tác cùng Tom A
 Mr. Hung’s journey design~|Thiết kế hành trình người dùng của anh Hưng rất xuất sắc. Anh ấy đã biến các tính năng như tạo hơn 1 triệu video, tích hợp nguồn tin tức tùy chỉnh và đồng bộ hóa với Quizlet trở nên đơn giản, rõ ràng và vô cùng dễ sử dụng.
 Hung Le Duc|Lê Đức Hưng
 Deputy Director of~|Phó Giám đốc Trung tâm Giải pháp Thông minh - FPT
-Mr. Hung developed~|Anh Hưng đã xây dựng Design System cho dự án, giảm chi phí làm lại, chất lượng sản phẩm cao, được đội sản phẩm đánh giá tích cực. Anh giảm 30% thời gian nhân lực ở giai đoạn khảo sát, phân tích và giảm 50% thời gian sản xuất so với quy trình cũ.
+Mr. Hung developed~|Anh Hưng xây dựng Design System cho dự án, giảm chi phí rework và nâng cao chất lượng sản phẩm. Nhờ đó, team giảm 30% thời gian khảo sát/phân tích và 50% thời gian production so với quy trình cũ.
 Read more|Xem thêm
 Sitemap|Sơ đồ trang
 Why Tom Agency|Vì sao chọn Tom Agency
