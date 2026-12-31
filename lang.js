@@ -1,23 +1,23 @@
 (()=>{const D=`HELLO,|XIN CHÀO,
 I’m Hung Le Duc, Journey~|Tôi là Lê Đức Hưng, Journey Designer
 I’m Hung Le Duc|Tôi là Lê Đức Hưng
-10+ years designing end~|Hơn 10 năm thiết kế hành trình khách hàng toàn trình. Rút gọn chuyển tiền Napas của LPBank từ 5 còn 3 bước; giảm 30% công sức khảo sát và 50% thời gian bàn giao tại FPT; góp phần tăng 22,9% khách hàng FnB KiotViet, CSAT 80% tại Citigo.
+10+ years designing end~|0+ năm thiết kế hành trình khách hàng end-to-end — rút gọn Napas LPBank từ 5 xuống 3 bước, giảm 30% effort discovery & 50% thời gian delivery tại FPT, tăng trưởng 22,9% khách hàng FnB KiotViet với 80% CSAT tại Citigo.
 Get started|Bắt đầu
 SERVICES|DỊCH VỤ
 Product|Sản phẩm
-I design customer journeys that~|Tôi thiết kế hành trình biến lượt nhấp thành khách hàng trung thành
+I design customer journeys that~|Tôi thiết kế hành trình khách hàng biến những cú click thành khách hàng trung thành
 Order now|Đặt ngay
 I’m going to create video~|Tôi sản xuất video sống động, thu hút
 Branding|Thương hiệu
 Do you want a professional~|Bạn muốn xây dựng thương hiệu chuyên nghiệp? Bạn đã đến đúng nơi
 WORK|DỰ ÁN
 Services|Dịch vụ
-Work|Dự án
+Work|Dự án tiêu biểu
 Our video|Video
 Contact|Liên hệ
 Please click on the image~|Nhấp vào ảnh bên dưới để xem chi tiết dự án
 Portfolios|Dự án
-Cover Letter|Thư xin việc
+Cover Letter|Cover Letter
 OUR VIDEO|VIDEO
 We believe that quality~|Chúng tôi tin rằng thiết kế chất lượng, sự chăm chỉ và giao tiếp là chìa khóa giải quyết nhu cầu kinh doanh của bạn. Hãy tìm hiểu qua video.
 About us|Về chúng tôi
