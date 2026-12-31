@@ -41,7 +41,7 @@
       a.href = CHAT;
       a.target = '_blank';
       a.rel = 'noopener noreferrer';
-      a.textContent = 'Consultant';
+      a.textContent = 'Chat with an expert';
       item.after(chat);
     });
   }
