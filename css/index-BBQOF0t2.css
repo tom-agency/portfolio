@@ -1069,3 +1069,6 @@ a.card:focus-visible {
 /* Read more: chữ nghiêng; ở testimonial đầu tiên nằm cùng dòng cuối đoạn trích */
 .tlink { font-style: italic }
 .tlink.tinline { margin-top: 0; display: inline }
+
+/* Mũi tên luôn cùng hàng với chữ */
+#contact .link,.m-foot .m-links:first-of-type a{white-space:nowrap}
