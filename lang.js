@@ -11,7 +11,7 @@ const TEXT = [
   ['Services', 'Dịch vụ'],
   ['Work', 'Dự án'],
   ['About us', 'Về chúng tôi'],   // menu + nút trong mục video
-  ['Testimonials', 'Khách hàng'],
+  ['Testimonials', 'Đánh giá'],
   ['Contact', 'Liên hệ'],
 
   // ===== 2. ĐẦU TRANG =====
@@ -44,7 +44,7 @@ const TEXT = [
   ['Watch on YouTube ↗', 'Xem trên YouTube ↗'],
 
   // ===== 6. ĐÁNH GIÁ =====
-  ['TESTIMONIALS', 'KHÁCH HÀNG'],
+  ['TESTIMONIALS', 'ĐÁNH GIÁ'],
   ['Khoi Nguyen Van', 'Nguyễn Văn Khởi'],
   ['Deputy Director of~', 'Phó Giám đốc Trung tâm Giải pháp Thông minh - FPT'],
   ['Mr. Hung developed~', 'Anh Hưng xây dựng Design System cho dự án, giảm chi phí rework và nâng cao chất lượng sản phẩm. Nhờ đó, team giảm 30% thời gian khảo sát/phân tích và 50% thời gian production so với quy trình cũ.'],
