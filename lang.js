@@ -18,7 +18,7 @@ const TEXT = [
   ['HELLO,', 'XIN CHÀO,'],
   ['I’m Hung Le Duc, Journey~', 'Tôi là Lê Đức Hưng, Journey Designer'],
   ['I’m Hung Le Duc', 'Tôi là Lê Đức Hưng'],
-  ['10+ years designing end~', '10+ năm thiết kế hành trình khách hàng end-to-end - rút gọn Napas LPBank từ 5 xuống 3 bước, giảm 30% effort discovery & 50% thời gian delivery tại FPT, tăng trưởng 22,9% khách hàng FnB KiotViet với 80% CSAT tại Citigo.'],
+  ['10+ years designing end~', '10+ năm kiến tạo hành trình trải nghiệm khách hàng từ đầu đến cuối. Rút gọn Napas LPBank từ 5 xuống 3 bước, giảm 30% effort discovery & 50% thời gian delivery tại FPT, tăng trưởng 22,9% khách hàng FnB KiotViet với 80% CSAT tại Citigo.'],
   ['Get started', 'Bắt đầu'],
 
   // ===== 3. DỊCH VỤ =====
@@ -26,14 +26,14 @@ const TEXT = [
   ['Product', 'Sản phẩm'],
   ['I design customer journeys that~', 'Tôi thiết kế hành trình khách hàng biến những cú click thành khách hàng trung thành'],
   ['Order now', 'Đặt ngay'],
-  ['Motion', 'Motion'],
+  ['Motion', 'Video động'],
   ['I’m going to create video~', 'Tôi sản xuất video sống động, thu hút'],
   ['Branding', 'Thương hiệu'],
   ['Do you want a professional~', 'Bạn muốn xây dựng thương hiệu chuyên nghiệp? Bạn đã đến đúng nơi'],
 
   // ===== 4. DỰ ÁN =====
   ['WORK', 'DỰ ÁN'],
-  ['Please click on the image~', 'Nhấp vào ảnh bên dưới để xem chi tiết dự án'],
+  ['Please click on the image~', 'Nhấn vào ảnh bên dưới để xem chi tiết dự án'],
   ['Portfolios', 'Dự án tiêu biểu'],
   ['CV', 'CV'],
   ['Cover Letter', 'Cover Letter'],
