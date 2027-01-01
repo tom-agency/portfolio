@@ -144,6 +144,8 @@ const mount = () => {
 const center = () => {
   const icon = button.nextElementSibling;
   if (!icon || !icon.offsetWidth) return;
+  // Menu đang mở (nút thành dấu X): giữ nguyên vị trí cờ, không tính lại
+  if (icon.getAttribute('aria-expanded') === 'true' && button.style.transform) return;
   button.style.transform = '';
   const scale = icon.getBoundingClientRect().width / icon.offsetWidth || 1;
   button.style.transformOrigin = '100% 50%';
