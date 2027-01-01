@@ -18,7 +18,7 @@ const TEXT = [
   ['HELLO,', 'XIN CHÀO,'],
   ['I’m Hung Le Duc, Journey~', 'Tôi là Lê Đức Hưng, Journey Designer'],
   ['I’m Hung Le Duc', 'Tôi là Lê Đức Hưng'],
-  ['10+ years designing end~', '10+ năm kiến tạo hành trình trải nghiệm khách hàng từ đầu đến cuối. Rút gọn Napas LPBank từ 5 xuống 3 bước, giảm 30% effort discovery & 50% thời gian delivery tại FPT, tăng trưởng 22,9% khách hàng FnB KiotViet với 80% CSAT tại Citigo.'],
+  ['10+ years designing end~', '10+ năm kiến tạo hành trình khách hàng end-to-end. Rút gọn Napas LPBank từ 5 xuống 3 bước, giảm 30% effort discovery & 50% thời gian delivery tại FPT, tăng trưởng 22,9% khách hàng FnB KiotViet với 80% CSAT tại Citigo.'],
   ['Get started', 'Bắt đầu'],
 
   // ===== 3. DỊCH VỤ =====
