@@ -26,7 +26,7 @@ const TEXT = [
   ['Product', 'Sản phẩm'],
   ['I design customer journeys that~', 'Tôi thiết kế hành trình khách hàng biến những cú click thành khách hàng trung thành'],
   ['Order now', 'Đặt ngay'],
-  ['Motion', 'Motion'],
+  ['Motion', 'Chuyển động'],
   ['I’m going to create video~', 'Tôi sản xuất video sống động, thu hút'],
   ['Branding', 'Thương hiệu'],
   ['Do you want a professional~', 'Bạn muốn xây dựng thương hiệu chuyên nghiệp? Bạn đã đến đúng nơi'],
@@ -39,7 +39,7 @@ const TEXT = [
   ['Cover Letter', 'Cover Letter'],
 
   // ===== 5. VIDEO =====
-  ['OUR VIDEO', 'VIDEO'],
+  ['OUR VIDEO', 'TOM AGENCY'],
   ['We believe that quality~', 'Chúng tôi tin rằng thiết kế chất lượng, sự chăm chỉ và giao tiếp là chìa khóa giải quyết nhu cầu kinh doanh của bạn. Hãy tìm hiểu qua video.'],
   ['Watch on YouTube ↗', 'Xem trên YouTube ↗'],
 
