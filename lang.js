@@ -24,7 +24,7 @@ const TEXT = [
   // ===== 3. DỊCH VỤ =====
   ['SERVICES', 'DỊCH VỤ'],
   ['Product', 'Sản phẩm'],
-  ['I build customer journeys that generate revenue', 'Tôi xây dựng các hành trình khách hàng giúp tạo ra doanh thu'],
+  ['I build customer journeys~', 'Tôi xây dựng các hành trình khách hàng giúp tạo ra doanh thu'],
   ['Order now', 'Đặt ngay'],
   ['Motion', 'Video động'],
   ['I’m going to create video~', 'Tôi sản xuất video sống động, thu hút'],
