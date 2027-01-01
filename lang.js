@@ -26,7 +26,7 @@ const TEXT = [
   ['Product', 'Sản phẩm'],
   ['I design customer journeys that~', 'Tôi thiết kế hành trình khách hàng biến những cú click thành khách hàng trung thành'],
   ['Order now', 'Đặt ngay'],
-  ['Motion', 'Chuyển động'],
+  ['Motion', 'Motion'],
   ['I’m going to create video~', 'Tôi sản xuất video sống động, thu hút'],
   ['Branding', 'Thương hiệu'],
   ['Do you want a professional~', 'Bạn muốn xây dựng thương hiệu chuyên nghiệp? Bạn đã đến đúng nơi'],
@@ -39,7 +39,7 @@ const TEXT = [
   ['Cover Letter', 'Cover Letter'],
 
   // ===== 5. VIDEO =====
-  ['TOM AGENCY', 'TOM AGENCY'],
+  ['OUR VIDEO', 'VIDEO'],
   ['We believe that quality~', 'Chúng tôi tin rằng thiết kế chất lượng, sự chăm chỉ và giao tiếp là chìa khóa giải quyết nhu cầu kinh doanh của bạn. Hãy tìm hiểu qua video.'],
   ['Watch on YouTube ↗', 'Xem trên YouTube ↗'],
 
@@ -106,6 +106,7 @@ const translate = () => {
     if (!hit) continue;
     o = [source, source.match(/^\s*/)[0] + hit[1] + source.match(/\s*$/)[0]];
     original.set(node, o);
+    if (hit[0].startsWith('©')) node.parentElement.classList.add('lg-copy');
     const value = o[lang === 'vi' ? 1 : 0];
     if (node.data !== value) node.data = value;
   }
@@ -122,6 +123,8 @@ document.head.insertAdjacentHTML('beforeend', '<style>' +
   '.m-top .lg{margin-left:auto}' +
   'html[lang=vi] body *{font-family:Arial,Helvetica,sans-serif!important}' +
   'html[lang=vi] h1{font-size:clamp(22px,6.4vw,34px)!important}' +
+  '.lg-copy{white-space:nowrap!important}' +
+  '.m-foot-body .lg-copy{font-size:clamp(12px,4.2vw,17px)!important}' +
   '</style>');
 
 /* Đặt cờ ngay trước icon bên phải */
