@@ -39,7 +39,7 @@ const TEXT = [
   ['Cover Letter', 'Cover Letter'],
 
   // ===== 5. VIDEO =====
-  ['OUR VIDEO', 'TOM AGENCY'],
+  ['TOM AGENCY', 'TOM AGENCY'],
   ['We believe that quality~', 'Chúng tôi tin rằng thiết kế chất lượng, sự chăm chỉ và giao tiếp là chìa khóa giải quyết nhu cầu kinh doanh của bạn. Hãy tìm hiểu qua video.'],
   ['Watch on YouTube ↗', 'Xem trên YouTube ↗'],
 
