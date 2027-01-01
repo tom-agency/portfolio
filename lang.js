@@ -11,7 +11,7 @@ const TEXT = [
   ['Services', 'Dịch vụ'],
   ['Work', 'Dự án'],
   ['About us', 'Về chúng tôi'],   // menu + nút trong mục video
-  ['Testimonials', 'Đánh giá'],
+  ['Testimonials', 'Khách hàng'],
   ['Contact', 'Liên hệ'],
 
   // ===== 2. ĐẦU TRANG =====
@@ -39,12 +39,12 @@ const TEXT = [
   ['Cover Letter', 'Cover Letter'],
 
   // ===== 5. VIDEO =====
-  ['OUR VIDEO', 'VIDEO'],
+  ['OUR VIDEO', 'TOM AGENCY'],
   ['We believe that quality~', 'Chúng tôi tin rằng thiết kế chất lượng, sự chăm chỉ và giao tiếp là chìa khóa giải quyết nhu cầu kinh doanh của bạn. Hãy tìm hiểu qua video.'],
   ['Watch on YouTube ↗', 'Xem trên YouTube ↗'],
 
   // ===== 6. ĐÁNH GIÁ =====
-  ['TESTIMONIALS', 'ĐÁNH GIÁ'],
+  ['TESTIMONIALS', 'KHÁCH HÀNG'],
   ['Khoi Nguyen Van', 'Nguyễn Văn Khởi'],
   ['Deputy Director of~', 'Phó Giám đốc Trung tâm Giải pháp Thông minh - FPT'],
   ['Mr. Hung developed~', 'Anh Hưng xây dựng Design System cho dự án, giảm chi phí rework và nâng cao chất lượng sản phẩm. Nhờ đó, team giảm 30% thời gian khảo sát/phân tích và 50% thời gian production so với quy trình cũ.'],
