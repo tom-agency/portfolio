@@ -74,8 +74,6 @@ const TEXT = [
   ['Accept', 'Đồng ý'],
 ];
 
-const ICON_NEXT_TO = '.m-burger, .fh-burger';
-
 /* ---------- Phần xử lý, không cần sửa khi cập nhật nội dung ---------- */
 
 const svg = s => 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 40">' + s + '</svg>');
@@ -112,79 +110,83 @@ const translate = () => {
   }
 };
 
-const button = document.createElement('button');
-button.type = 'button';
-button.className = 'lg';
-button.innerHTML = '<img alt="">';
+/* Hai cờ 40x40 nằm cuối menu, cờ đang chọn có viền xanh và đổ bóng dưới */
+const picker = document.createElement('div');
+picker.className = 'lg';
+picker.innerHTML = [['vi', FLAG_VN, 'Tiếng Việt'], ['en', FLAG_UK, 'English']].map(([l, src, name]) =>
+  `<button type="button" data-lang="${l}" aria-label="${name}"><img src="${src}" alt=""></button>`).join('');
 
 document.head.insertAdjacentHTML('beforeend', '<style>' +
-  '.lg{display:inline-flex;align-items:center;align-self:center;margin-right:14px;padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;vertical-align:middle;z-index:50}' +
-  '.lg img{width:28px;height:19px;object-fit:cover;border-radius:3px;display:block;box-shadow:0 0 0 1px #0002}' +
-  '.m-top .lg{margin-left:auto}' +
+  '.lg{display:flex;gap:26px;margin:8px -8px 0;padding:32px 24px 24px;border-top:1px solid #ddd}' +
+  '.menu .lg{margin:8px -10px 0;padding:32px 26px 22px}' +
+  '.lg button,.menu .lg button{flex:none;width:40px;height:40px;padding:0;border:0;border-radius:10px;background:none;cursor:pointer;overflow:hidden}' +
+  '.lg img{width:40px;height:40px;object-fit:cover;display:block;border-radius:10px;box-sizing:border-box}' +
+  '.lg button[aria-pressed=true]{box-shadow:0 4px 6px #0000004d}' +
+  '.lg button[aria-pressed=true] img{border:2px solid #2176ff}' +
+  /* Desktop bị thu phóng theo màn hình: nhân --k để cờ luôn đúng 40x40px thật */
+  '.menu{min-width:calc(128px * var(--k,1))}' +
+  '.menu .lg{gap:calc(26px * var(--k,1));padding-left:calc(16px * var(--k,1) + 10px);padding-right:0}' +
+  '.menu .lg button,.menu .lg img{width:calc(40px * var(--k,1));height:calc(40px * var(--k,1));border-radius:calc(10px * var(--k,1))}' +
+  '.lg button:focus-visible{outline:3px solid #ff794d;outline-offset:2px}' +
+  '.m-menu{left:auto!important;width:260px;max-width:calc(100% - 32px)}' +
   'html[lang=vi] body *{font-family:Arial,Helvetica,sans-serif!important}' +
   'html[lang=vi] h1{font-size:clamp(22px,6.4vw,34px)!important}' +
   '.lg-copy{white-space:nowrap!important}' +
   '.m-foot-body .lg-copy{font-size:clamp(12px,4.2vw,17px)!important}' +
   '</style>');
 
-/* Đặt cờ ngay trước icon bên phải */
+const mark = () => picker.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+
+/* Đưa cờ vào menu đang mở */
 const mount = () => {
-  const icon = [...document.querySelectorAll(ICON_NEXT_TO)].find(e => e.offsetWidth);
-  if (!icon || button.nextSibling === icon) return;
-  icon.before(button);
-  const position = getComputedStyle(icon).position;
-  if (position === 'absolute' || position === 'fixed') {
-    button.style.position = position;
-    button.style.top = icon.offsetTop + 'px';
-    button.style.right = (icon.offsetParent ? icon.offsetParent.clientWidth - icon.offsetLeft : innerWidth - icon.getBoundingClientRect().left) + 'px';
-  }
+  const menu = document.querySelector('.m-menu, .menu');
+  if (menu && picker.parentElement !== menu) menu.append(picker);
 };
 
-/* Căn giữa cờ theo NÉT VẼ của icon (3 gạch / Messenger), không theo khung nút */
-const center = () => {
-  const icon = button.nextElementSibling;
-  if (!icon || !icon.offsetWidth) return;
-  // Menu đang mở (nút thành dấu X): giữ nguyên vị trí cờ, không tính lại
-  if (icon.getAttribute('aria-expanded') === 'true' && button.style.transform) return;
-  button.style.transform = '';
-  const scale = icon.getBoundingClientRect().width / icon.offsetWidth || 1;
-  button.style.transformOrigin = '100% 50%';
-  button.style.transform = `scale(${1 / scale})`;
-  const parts = [...icon.querySelectorAll('i, path')];
-  const boxes = (parts.length ? parts : [icon]).map(e => e.getBoundingClientRect());
-  const left = Math.min(...boxes.map(b => b.left));
-  const middle = (Math.min(...boxes.map(b => b.top)) + Math.max(...boxes.map(b => b.bottom))) / 2;
-  const flag = button.firstChild.getBoundingClientRect();
-  const dx = (left - 28 - flag.right) / scale;
-  const dy = (middle - flag.top - flag.height / 2) / scale;
-  button.style.transform = `translate(${dx}px, ${dy}px) scale(${1 / scale})`;
+/* Mép phải của popup thẳng với mép phải dấu X */
+const align = () => {
+  const menu = picker.parentElement;
+  if (!menu || !menu.isConnected) return;
+  const burger = document.querySelector(menu.matches('.m-menu') ? '.m-burger' : '.fh-burger');
+  if (!burger || !menu.offsetWidth) return;
+  const parts = [...burger.querySelectorAll('i, path')].filter(e => getComputedStyle(e).opacity !== '0');
+  if (!parts.length) return;
+  if (menu.matches('.menu')) {
+    const k = menu.offsetWidth / menu.getBoundingClientRect().width;
+    menu.style.setProperty('--k', k);
+  }
+  const x = Math.max(...parts.map(e => e.getBoundingClientRect().right));
+  const box = menu.getBoundingClientRect();
+  const scale = box.width / menu.offsetWidth || 1;
+  const diff = (x - box.right) / scale;
+  if (Math.abs(diff) < 0.5) return;
+  if (menu.matches('.m-menu')) menu.style.right = (parseFloat(getComputedStyle(menu).right) - diff) + 'px';
+  else menu.style.left = (parseFloat(getComputedStyle(menu).left) + diff) + 'px';
 };
 
 const show = l => {
   lang = l;
   document.documentElement.lang = l;
-  button.firstChild.src = l === 'en' ? FLAG_VN : FLAG_UK;
-  button.setAttribute('aria-label', l === 'en' ? 'Chuyển sang tiếng Việt' : 'Switch to English');
+  mark();
   translate();
-  if (button.isConnected) center();
 };
 
-button.onclick = e => {
+picker.onclick = e => {
   e.stopPropagation();
-  const next = lang === 'en' ? 'vi' : 'en';
-  save(next);
-  show(next);
+  const b = e.target.closest('button');
+  if (!b) return;
+  save(b.dataset.lang);
+  show(b.dataset.lang);
 };
 
-addEventListener('resize', () => { mount(); center(); });
-addEventListener('load', center);
-addEventListener('scroll', center, { passive: true });
-setInterval(center, 500);
+/* Chờ hiệu ứng dấu X xoay xong rồi căn lại */
+const place = () => { mount(); align(); setTimeout(align, 300); };
+addEventListener('resize', place);
 
 let timer;
 new MutationObserver(() => {
   clearTimeout(timer);
-  timer = setTimeout(() => { mount(); translate(); center(); }, 60);
+  timer = setTimeout(() => { translate(); place(); }, 60);
 }).observe(document.body, { childList: true, subtree: true, characterData: true });
 
 mount();
