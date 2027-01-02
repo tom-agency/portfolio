@@ -128,7 +128,10 @@ document.head.insertAdjacentHTML('beforeend', '<style>' +
   '.menu .lg{gap:calc(26px * var(--k,1));padding-left:calc(16px * var(--k,1) + 10px);padding-right:0}' +
   '.menu .lg button,.menu .lg img{width:calc(40px * var(--k,1));height:calc(40px * var(--k,1));border-radius:calc(10px * var(--k,1))}' +
   '.lg button:focus-visible{outline:3px solid #ff794d;outline-offset:2px}' +
-  '.m-menu{left:auto!important;width:260px;max-width:calc(100% - 32px)}' +
+  /* iPad chạy giao diện desktop: chữ trong popup giữ cỡ thật */
+  '.menu.full>button{font-size:calc(19px * var(--k,1));padding:calc(14px * var(--k,1)) calc(16px * var(--k,1));border-radius:calc(12px * var(--k,1))}' +
+  '.menu.full{box-sizing:border-box;padding:calc(8px * var(--k,1));border-radius:calc(18px * var(--k,1))}' +
+  '.menu.full .lg{margin:calc(8px * var(--k,1)) calc(-8px * var(--k,1)) 0;padding:calc(32px * var(--k,1)) calc(24px * var(--k,1)) calc(24px * var(--k,1))}' +
   'html[lang=vi] body *{font-family:Arial,Helvetica,sans-serif!important}' +
   'html[lang=vi] h1{font-size:clamp(22px,6.4vw,34px)!important}' +
   '.lg-copy{white-space:nowrap!important}' +
@@ -140,28 +143,26 @@ const mark = () => picker.querySelectorAll('button').forEach(b => b.setAttribute
 /* Đưa cờ vào menu đang mở */
 const mount = () => {
   const menu = document.querySelector('.m-menu, .menu');
-  if (menu && picker.parentElement !== menu) menu.append(picker);
+  if (!menu || picker.parentElement === menu) return false;
+  menu.append(picker);
+  return true;
 };
 
-/* Mép phải của popup thẳng với mép phải dấu X */
+/* Mobile: popup rộng full trang, cách 2 bên 16px (CSS gốc của trang).
+   iPad chạy giao diện desktop: cũng full trang, cách 2 bên 16px.
+   Màn lớn: mép phải popup thẳng với mép phải dấu X. */
+const TABLET = matchMedia('(max-width:1024px), (max-width:1366px) and (pointer:coarse)');
 const align = () => {
   const menu = picker.parentElement;
-  if (!menu || !menu.isConnected) return;
-  const burger = document.querySelector(menu.matches('.m-menu') ? '.m-burger' : '.fh-burger');
-  if (!burger || !menu.offsetWidth) return;
-  const parts = [...burger.querySelectorAll('i, path')].filter(e => getComputedStyle(e).opacity !== '0');
-  if (!parts.length) return;
-  if (menu.matches('.menu')) {
-    const k = menu.offsetWidth / menu.getBoundingClientRect().width;
-    menu.style.setProperty('--k', k);
-  }
-  const x = Math.max(...parts.map(e => e.getBoundingClientRect().right));
+  if (!menu || !menu.isConnected || !menu.matches('.menu') || !menu.offsetWidth) return;
+  const scale = menu.getBoundingClientRect().width / menu.offsetWidth || 1;
+  menu.style.setProperty('--k', 1 / scale);
+  menu.classList.toggle('full', TABLET.matches);
+  menu.style.width = TABLET.matches ? (document.documentElement.clientWidth - 32) / scale + 'px' : '';
+  const x = document.querySelector('.fh-burger path')?.getBoundingClientRect().right;
   const box = menu.getBoundingClientRect();
-  const scale = box.width / menu.offsetWidth || 1;
-  const diff = (x - box.right) / scale;
-  if (Math.abs(diff) < 0.5) return;
-  if (menu.matches('.m-menu')) menu.style.right = (parseFloat(getComputedStyle(menu).right) - diff) + 'px';
-  else menu.style.left = (parseFloat(getComputedStyle(menu).left) + diff) + 'px';
+  const diff = TABLET.matches ? 16 - box.left : x - box.right;
+  if (x && Math.abs(diff) >= 0.5) menu.style.left = (parseFloat(getComputedStyle(menu).left) + diff / scale) + 'px';
 };
 
 const show = l => {
@@ -179,14 +180,15 @@ picker.onclick = e => {
   show(b.dataset.lang);
 };
 
-/* Chờ hiệu ứng dấu X xoay xong rồi căn lại */
-const place = () => { mount(); align(); setTimeout(align, 300); };
+/* Đặt vị trí ngay khi menu xuất hiện (trước khi vẽ lên màn hình) nên không bị nhảy */
+const place = () => { if (mount()) translate(); align(); };
 addEventListener('resize', place);
 
 let timer;
 new MutationObserver(() => {
+  place();
   clearTimeout(timer);
-  timer = setTimeout(() => { translate(); place(); }, 60);
+  timer = setTimeout(translate, 60);
 }).observe(document.body, { childList: true, subtree: true, characterData: true });
 
 mount();
